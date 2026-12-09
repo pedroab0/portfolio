@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { PROFILE } from '@/data/profile';
 import './globals.css';
 
@@ -81,6 +83,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: PERSON_JSON_LD }}
         />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
