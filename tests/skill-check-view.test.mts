@@ -24,6 +24,11 @@ describe('new-project-view deterministic gate', () => {
         true,
         `Expected ${viewName} to pass, got errors: ${result.errors.join('; ')}`
       );
+      assert.equal(
+        result.warnings.length,
+        0,
+        `Expected ${viewName} to have 0 warnings, got: ${result.warnings.join('; ')}`
+      );
       assert.ok(Object.keys(result.fileLineCounts).length > 0);
     }
   });
@@ -37,7 +42,7 @@ describe('new-project-view deterministic gate', () => {
     assert.ok(result.errors.some((e) => e.toLowerCase().includes('does not exist')));
   });
 
-  it('rejects a synthetic view with loose tsx, dangerouslySetInnerHTML, TODO(pt), raw hex, transition-all, and em-dash', () => {
+  it('rejects a synthetic view with loose tsx, banned JSX patterns, missing use client, export mismatch, and layer violations', () => {
     const tmpRoot = mkdtempSync(path.join(os.tmpdir(), 'check-view-test-'));
     try {
       const viewDir = path.join(tmpRoot, 'DemoProjectView');
@@ -53,12 +58,14 @@ describe('new-project-view deterministic gate', () => {
       writeFileSync(
         path.join(viewDir, 'index.tsx'),
         [
-          "'use client';",
-          'export function DemoProjectView() {',
+          "import { WorkspaceShell } from '@/components/workspace/WorkspaceShell';",
+          "import { BreuProjectView } from '../BreuProjectView';",
+          'export function WrongNameView(props: any) {',
           '  // project.live mentioned only in a comment',
           '  return (',
-          '    <div className="bg-[#123456] transition-all" dangerouslySetInnerHTML={{ __html: "x" }}>',
+          '    <div data-project-view="generic" className="bg-[#123456] transition-all uppercase tracking-widest" dangerouslySetInnerHTML={{ __html: "x" }}>',
           '      {/* TODO(pt): translate */}',
+          '      <img src="https://img.shields.io/badge/demo-pass-green" alt="badge" />',
           '      <p>Fast tool — built today · v1.0</p>',
           '    </div>',
           '  );',
@@ -77,6 +84,14 @@ describe('new-project-view deterministic gate', () => {
       const result = auditProjectView(viewDir, fakeRegistry);
       assert.equal(result.ok, false);
       assert.ok(result.errors.some((e) => e.includes('LooseHelper.tsx')), 'flags loose .tsx');
+      assert.ok(result.errors.some((e) => e.includes('use client')), 'flags missing use client');
+      assert.ok(result.errors.some((e) => e.includes('named export')), 'flags export name mismatch');
+      assert.ok(result.errors.some((e) => e.includes('explicit any')), 'flags explicit any');
+      assert.ok(result.errors.some((e) => e.includes('layer violation')), 'flags workspace import');
+      assert.ok(result.errors.some((e) => e.includes('cross-view coupling')), 'flags sibling view import');
+      assert.ok(result.errors.some((e) => e.includes('remote <img>')), 'flags remote img URL');
+      assert.ok(result.errors.some((e) => e.includes('data-project-view="generic"')), 'flags generic data attr');
+      assert.ok(result.errors.some((e) => e.includes('shouting micro-label')), 'flags uppercase tracking-widest');
       assert.ok(result.errors.some((e) => e.includes('dangerouslySetInnerHTML')), 'flags dangerouslySetInnerHTML');
       assert.ok(result.errors.some((e) => e.includes('TODO(')), 'flags TODO(pt)');
       assert.ok(result.errors.some((e) => e.includes('raw hex') || e.includes('rgba(')), 'flags raw hex/rgba');

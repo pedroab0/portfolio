@@ -1,0 +1,11 @@
+{
+  "name": "env-guard",
+  "full_name": "pedroab0/env-guard",
+  "description": "Zero-dependency strict environment variable schema validator for Node 26 and Next.js with redaction-safe diagnostics.",
+  "language": "TypeScript",
+  "stargazers_count": 14,
+  "default_branch": "main",
+  "topics": ["portfolio", "typescript", "nodejs", "nextjs", "env"],
+  "homepage": "",
+  "license": { "spdx_id": "MIT" }
+}

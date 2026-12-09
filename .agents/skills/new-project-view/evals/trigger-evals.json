@@ -2,82 +2,102 @@
   "skill_name": "new-project-view",
   "cases": [
     {
-      "prompt": "Build a custom interactive project view for my new GitHub repo pedroab0/env-guard and wire it into registry.ts.",
+      "query": "I just tagged my new repo pedroab0/retry-pulse with the portfolio topic and it shows up with the fallback card. Let's build a proper interactive tab for it with a retry timeline playground.",
       "lang": "en",
       "should_trigger": true
     },
     {
-      "prompt": "My repo rate-shield was picked up via topic:portfolio and currently renders GenericProjectView. Upgrade it to a bespoke lab view.",
+      "query": "Upgrade projects/commit-scope-cli.md from GenericProjectView to a bespoke interactive view in this portfolio.",
       "lang": "en",
       "should_trigger": true
     },
     {
-      "prompt": "Scaffold a new *ProjectView folder in src/components/views/projects/ for pedroab0/commit-scope-cli with an interactive playground.",
+      "query": "Can we scaffold a dedicated *ProjectView folder under src/components/views/projects/ for pedroab0/env-guard and wire it into registry.ts?",
       "lang": "en",
       "should_trigger": true
     },
     {
-      "prompt": "Add a dedicated interactive showcase tab in the portfolio for projects/optical-glass-css.md following Breu Glass OS.",
+      "query": "I published optical-glass-css on GitHub and npm. Make a custom interactive showcase page for it in the portfolio that fits right next to Breu and cnpj-vo.",
       "lang": "en",
       "should_trigger": true
     },
     {
-      "prompt": "Cria uma view interativa customizada no portfólio para o repositório pedroab0/env-guard e registra no registry.ts.",
+      "query": "Run the automated project-view generation workflow locally against .tmp/repo-context/ for pedroab0/cron-explain and prepare the PR scorecard.",
+      "lang": "en",
+      "should_trigger": true
+    },
+    {
+      "query": "Acabei de colocar o topic portfolio no meu repo novo pedroab0/env-guard. Vamos montar uma aba interativa caprichada pra ele aqui no portfólio.",
       "lang": "pt",
       "should_trigger": true
     },
     {
-      "prompt": "O projeto projects/tiny-router.md está usando o GenericProjectView. Quero substituir por uma tela personalizada com playground interativo.",
+      "query": "O projeto projects/tiny-router.md está caindo no GenericProjectView. Quero substituir por uma tela personalizada com playground interativo.",
       "lang": "pt",
       "should_trigger": true
     },
     {
-      "prompt": "Gera uma nova ProjectView em Breu Glass OS para o meu novo projeto open-source com laboratório interativo e paridade EN/PT.",
+      "query": "Cria uma ProjectView dedicada pro repositório pedroab0/diff-token no padrão do Breu Glass OS, com lab interativo e paridade EN/PT.",
       "lang": "pt",
       "should_trigger": true
     },
     {
-      "prompt": "Preciso transformar o projeto novo do GitHub em uma aba interativa no portfólio no mesmo nível do BreuProjectView e CnpjVoProjectView.",
+      "query": "Quero transformar meu novo CLI open-source do GitHub em uma aba interativa no portfólio no mesmo nível do AgentSkillsProjectView e SwrCatalystProjectView.",
       "lang": "pt",
       "should_trigger": true
     },
     {
-      "prompt": "Fix the alignment bug in GenericProjectView's ProjectTelemetryStrip on mobile screens.",
+      "query": "Tem um repo novo descoberto no catálogo do portfólio (projects/rate-shield.md). Gera o componente customizado dele e registra no registry.ts.",
+      "lang": "pt",
+      "should_trigger": true
+    },
+    {
+      "query": "Fix a mobile overflow bug in GenericProjectView's ProjectTelemetryStrip when a repo has a long license string.",
       "lang": "en",
       "should_trigger": false
     },
     {
-      "prompt": "Run pnpm sync:linkedin against my new LinkedIn export ZIP and check if any new roles were detected.",
+      "query": "The benchmark card in CnpjVoProjectView is stretching to match the height of the code snippet tab on desktop. Fix that CSS alignment issue.",
       "lang": "en",
       "should_trigger": false
     },
     {
-      "prompt": "Add a new job entry under src/data/career/ for my consulting contract in 2023.",
+      "query": "Update the .portfolio.json manifest spec in docs/runbook.md and src/lib/github/ so repos can declare a custom accent color.",
       "lang": "en",
       "should_trigger": false
     },
     {
-      "prompt": "Update POST /api/revalidate to also accept a custom 'education' cache tag.",
+      "query": "Create a new reusable DiffViewer primitive in src/components/ui/ that any view in the portfolio can import.",
       "lang": "en",
       "should_trigger": false
     },
     {
-      "prompt": "Tweak the border opacity token in src/app/styles/tokens.css so glass-panel looks slightly brighter.",
+      "query": "Add a hover tooltip showing exact WCAG contrast numbers inside the existing BreuProjectView swatch grid.",
       "lang": "en",
       "should_trigger": false
     },
     {
-      "prompt": "Corrige um bug de teclado no CommandPalette quando o usuário aperta Enter usando IME.",
+      "query": "Ajusta o alinhamento dos botões do header na AgentSkillsProjectView pra ficarem da mesma altura do CommandPill em inglês.",
       "lang": "pt",
       "should_trigger": false
     },
     {
-      "prompt": "Adiciona uma nova recomendação do LinkedIn na aba recommendations.md com tradução EN/PT.",
+      "query": "Quero adicionar um novo projeto na lista de destaque da OverviewView e mudar a ordem dos cards na home.",
       "lang": "pt",
       "should_trigger": false
     },
     {
-      "prompt": "Atualiza o cálculo de anos de experiência no OverviewView e no comando neofetch do terminal.",
+      "query": "Roda o pnpm sync:linkedin no meu novo export do LinkedIn e vê se tem alguma recomendação nova pra recommendations.md.",
+      "lang": "pt",
+      "should_trigger": false
+    },
+    {
+      "query": "Atualiza o cross-reference do stack.json pra incluir Storybook e Vitest nos projetos da Kivid.",
+      "lang": "pt",
+      "should_trigger": false
+    },
+    {
+      "query": "Corrige um bug no POST /api/revalidate para revalidar também a tag project:<repo> quando chegar push no webhook do GitHub.",
       "lang": "pt",
       "should_trigger": false
     }

@@ -1,0 +1,7 @@
+src/cli.ts
+src/discover.ts
+src/parser.ts
+src/exitCodes.ts
+tests/cli.test.mts
+package.json
+README.md

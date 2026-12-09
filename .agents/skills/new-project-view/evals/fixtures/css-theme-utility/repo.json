@@ -1,0 +1,11 @@
+{
+  "name": "optical-glass-css",
+  "full_name": "pedroab0/optical-glass-css",
+  "description": "Lightweight CSS utility preset for calibrated frosted surfaces, specular 1px borders, and reduced-transparency fallbacks.",
+  "language": "CSS",
+  "stargazers_count": 19,
+  "default_branch": "main",
+  "topics": ["portfolio", "css", "tailwindcss", "design-tokens", "accessibility"],
+  "homepage": "",
+  "license": { "spdx_id": "MIT" }
+}

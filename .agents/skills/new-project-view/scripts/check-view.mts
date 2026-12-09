@@ -14,6 +14,13 @@ const MAX_TARGET_LINES = 100;
 const RAW_HEX_STYLE_RE =
   /\[#[0-9a-fA-F]{3,8}\]|\b(?:className|style|color|background|backgroundColor|borderColor|fill|stroke)\s*[:=][^;\n]*#[0-9a-fA-F]{3,8}\b/;
 const BILINGUAL_RE = /\blang\s*===\s*['"](?:en|pt)['"]|\bisEn\b|\bLocalizedText\b|\[lang\]/;
+const REMOTE_IMG_RE = /<img\b[^>]*\bsrc\s*=\s*(?:['"]https?:\/\/|\{[^}]*https?:\/\/)/i;
+const ANY_TYPE_RE = /:\s*any\b|\bas\s+any\b/;
+const SHOUTING_LABEL_RE = /\buppercase\b[^"'\n]*\btracking-widest\b|\btracking-widest\b[^"'\n]*\buppercase\b/;
+const UPPER_LAYER_IMPORT_RE =
+  /from\s+['"](?:@\/components\/(?:workspace|modals)\/|(?:\.\.\/)+(?:workspace|modals)\/)/;
+const SIBLING_VIEW_IMPORT_RE =
+  /from\s+['"](?:@\/components\/views\/projects\/|\.\.\/)(?!registry['"]|[./])[A-Z][A-Za-z0-9]*ProjectView\b/;
 
 function collectFiles(dir: string): string[] {
   const out: string[] = [];
@@ -39,7 +46,8 @@ export function auditProjectView(viewDir: string, registryPath: string): ViewAud
   if (!existsSync(resolvedDir) || !statSync(resolvedDir).isDirectory()) {
     return { ok: false, errors: [`View directory does not exist: ${viewDir}`], warnings, fileLineCounts };
   }
-  if (!existsSync(path.join(resolvedDir, 'index.tsx'))) {
+  const rootIndex = path.join(resolvedDir, 'index.tsx');
+  if (!existsSync(rootIndex)) {
     errors.push(`${viewName}: missing root index.tsx`);
   }
 
@@ -62,6 +70,15 @@ export function auditProjectView(viewDir: string, registryPath: string): ViewAud
       warnings.push(`${rel}: ${lines.length} lines exceeds target budget of ${MAX_TARGET_LINES}`);
     }
 
+    if (rel === 'index.tsx') {
+      if (!/^['"]use client['"];?/m.test(content)) {
+        errors.push(`index.tsx: missing 'use client' directive required for interactive project views`);
+      }
+      if (!new RegExp(`export\\s+(?:function|const)\\s+${viewName}\\b`).test(content)) {
+        errors.push(`index.tsx: missing named export matching folder name (${viewName})`);
+      }
+    }
+
     if (BILINGUAL_RE.test(content)) hasBilingual = true;
 
     lines.forEach((line, idx) => {
@@ -70,6 +87,13 @@ export function auditProjectView(viewDir: string, registryPath: string): ViewAud
       if (/\bTODO\(/.test(line)) errors.push(`${loc}: residual TODO( marker`);
       if (isCommentLine(trimmed)) return;
       if (/\bproject\.live\b/.test(line)) hasProjectLive = true;
+      if (ANY_TYPE_RE.test(line)) errors.push(`${loc}: banned explicit any type`);
+      if (UPPER_LAYER_IMPORT_RE.test(line)) {
+        errors.push(`${loc}: layer violation importing workspace/ or modals/ from a project view`);
+      }
+      if (SIBLING_VIEW_IMPORT_RE.test(line)) {
+        errors.push(`${loc}: cross-view coupling importing a sibling *ProjectView`);
+      }
       if (!file.endsWith('.tsx')) return;
       if (/\bdangerouslySetInnerHTML\b/.test(line)) errors.push(`${loc}: banned dangerouslySetInnerHTML`);
       if (/\btransition-all\b|transition\s*:\s*all\b/.test(line)) {
@@ -77,6 +101,13 @@ export function auditProjectView(viewDir: string, registryPath: string): ViewAud
       }
       if (/rgba\(/.test(line) || RAW_HEX_STYLE_RE.test(line)) {
         errors.push(`${loc}: raw hex or rgba() styling literal (use Breu semantic tokens)`);
+      }
+      if (REMOTE_IMG_RE.test(line)) errors.push(`${loc}: banned remote <img> URL (violates strict CSP)`);
+      if (/data-project-view\s*=\s*['"]generic['"]/.test(line)) {
+        errors.push(`${loc}: banned data-project-view="generic" attribute on a custom project view`);
+      }
+      if (SHOUTING_LABEL_RE.test(line)) {
+        errors.push(`${loc}: banned shouting micro-label (uppercase + tracking-widest)`);
       }
       if (line.includes('—')) errors.push(`${loc}: banned em-dash (—) in JSX copy`);
       if (line.includes(' · ')) errors.push(`${loc}: banned dot-joined metadata chain (·) in JSX copy`);
@@ -92,8 +123,11 @@ export function auditProjectView(viewDir: string, registryPath: string): ViewAud
     const regContent = readFileSync(registryPath, 'utf8');
     const importRe = new RegExp(`dynamic[\\s\\S]{0,160}import\\(['"]\\.\\/${viewName}['"]\\)`);
     const mapBlock = regContent.match(/PROJECT_VIEW_REGISTRY[\s\S]*?\{([\s\S]*?)\}/)?.[1] ?? '';
-    if (!importRe.test(regContent) || !new RegExp(`:\\s*${viewName}\\b`).test(mapBlock)) {
-      errors.push(`${viewName}: not registered via dynamic() inside PROJECT_VIEW_REGISTRY in ${path.basename(registryPath)}`);
+    const keyRe = new RegExp(`['"]projects\\/[^'"]+['"]\\s*:\\s*${viewName}\\b`);
+    if (!importRe.test(regContent) || !keyRe.test(mapBlock)) {
+      errors.push(
+        `${viewName}: not registered under a 'projects/...' key via dynamic() inside PROJECT_VIEW_REGISTRY in ${path.basename(registryPath)}`
+      );
     }
   }
 

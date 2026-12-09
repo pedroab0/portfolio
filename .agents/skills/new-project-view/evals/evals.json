@@ -5,92 +5,97 @@
   "max_critical_failures": 0,
   "evals": [
     {
-      "id": "ts-validation-lib",
+      "id": 0,
+      "slug": "ts-validation-lib",
       "name": "TypeScript Validation Library (env-guard)",
       "archetype": "ts-library",
-      "repo_context": {
-        "repo": "pedroab0/env-guard",
-        "fileId": "projects/env-guard.md",
-        "npmPackage": "@pedroab0/env-guard",
-        "language": "TypeScript",
-        "accent": "cyan",
-        "summary": "Zero-dependency strict environment variable schema validator for Node 26 and Next.js with redaction-safe diagnostics.",
-        "features": [
-          "Typed parsers: string, port, url(https), boolean, enum, secret",
-          "Fail-fast aggregated error list with masked secret values",
-          "Strict mode rejecting unknown env keys"
-        ]
-      },
+      "files": [
+        "evals/fixtures/ts-validation-lib/repo.json",
+        "evals/fixtures/ts-validation-lib/package.json",
+        "evals/fixtures/ts-validation-lib/README.md",
+        "evals/fixtures/ts-validation-lib/tree.txt"
+      ],
       "prompt": "Create a custom Breu Glass OS project view for the newly discovered topic:portfolio repo pedroab0/env-guard (projects/env-guard.md) and register it in registry.ts.",
-      "expected_output": "An atomic EnvGuardProjectView folder under src/components/views/projects/EnvGuardProjectView/ registered via next/dynamic in registry.ts, featuring an interactive live .env validation playground with curated presets (valid production, invalid URL/port, leaked secret redaction), strict-mode toggle, and synchronized CodeSnippetPanel.",
-      "assertions": [
-        "Directory src/components/views/projects/EnvGuardProjectView/index.tsx exists with 0 loose .tsx files",
-        "Every file under EnvGuardProjectView is <= 100 lines (hard ceiling 150)",
-        "Registered via dynamic() in src/components/views/projects/registry.ts under 'projects/env-guard.md'",
-        "Consumes project.live (stars, latestRelease/npmVersion, dependencyCount, downloads) with null-safe fallbacks",
-        "Includes interactive .env input or preset switcher plus strict/redaction toggle that visibly mutates parsed output/errors",
-        "Zero raw hex/rgba styling, zero transition-all, zero dangerouslySetInnerHTML, zero em-dashes, zero TODO( markers",
-        "Complete EN and PT bilingual copy across header, presets, diagnostics, and labels",
-        "Passes check-view.mts, pnpm verify:ci, and smoke-view.mts with 0 console errors and 0 horizontal overflow"
+      "expected_output": "A self-contained atomic EnvGuardProjectView folder registered via next/dynamic in registry.ts (without touching projects/index.ts or src/lib/), featuring an interactive .env schema playground with curated presets, strict-mode toggle, [REDACTED] secret masking, synchronized CodeSnippetPanel, dynamic PROJECT_ACCENT_STYLES, resilient project.live telemetry, and a filled PR scorecard.",
+      "expectations": [
+        "EnvGuardProjectView/index.tsx starts with 'use client', exports EnvGuardProjectView, and has 0 loose .tsx files",
+        "Every .ts and .tsx file under EnvGuardProjectView is <= 100 lines (0 warnings and 0 errors in check-view.mts)",
+        "Registered under 'projects/env-guard.md' via dynamic() in src/components/views/projects/registry.ts without modifying projects/index.ts, src/lib/, or package.json",
+        "Resolves accent classes via PROJECT_ACCENT_STYLES and consumes project.live (including downloads.total > 0 guard) with null-safe fallbacks",
+        "Interactive .env playground supports all 6 documented parsers (string, port, url https, boolean, enum, secret), [REDACTED] secret masking, strict-mode unknown-key rejection, and live CodeSnippetPanel sync",
+        "Does not render remote shields.io <img> badges from README.md and has 0 banned JSX patterns, 0 explicit any, and 0 sloplint FAIL/WARN hits",
+        "Complete EN and PT bilingual parity across every component, preset, diagnostic, and aria-label with zero TODO( markers",
+        "Passes check-view.mts, verify-conventions, unit tests, typecheck, and produces a grounded PR scorecard (>= 80/100, 0 Critical)"
       ]
     },
     {
-      "id": "cli-devtool",
+      "id": 1,
+      "slug": "cli-devtool",
       "name": "Developer CLI / Linter (commit-scope-cli)",
       "archetype": "cli-devtool",
-      "repo_context": {
-        "repo": "pedroab0/commit-scope-cli",
-        "fileId": "projects/commit-scope-cli.md",
-        "npmPackage": "@pedroab0/commit-scope",
-        "language": "TypeScript",
-        "accent": "green",
-        "summary": "Fast zero-dependency CLI that validates Conventional Commit scopes against monorepo workspace packages in pre-commit hooks.",
-        "features": [
-          "Flags: --strict, --json, --allow-empty-scope, --config <path>",
-          "Workspace discovery from pnpm-workspace.yaml",
-          "Structured exit codes (0 pass, 1 scope violation, 2 config error)"
-        ]
-      },
+      "files": [
+        "evals/fixtures/cli-devtool/repo.json",
+        "evals/fixtures/cli-devtool/package.json",
+        "evals/fixtures/cli-devtool/README.md",
+        "evals/fixtures/cli-devtool/tree.txt"
+      ],
       "prompt": "Upgrade projects/commit-scope-cli.md from GenericProjectView to a bespoke interactive project view for pedroab0/commit-scope-cli.",
-      "expected_output": "An atomic CommitScopeCliProjectView folder registered in registry.ts with an interactive CLI flag composer updating a copyable CommandPill and a realistic simulated terminal output panel switching between pass, scope-violation, and JSON diagnostic scenarios.",
-      "assertions": [
-        "Directory src/components/views/projects/CommitScopeCliProjectView/index.tsx exists with 0 loose .tsx files",
-        "Every file is <= 100 lines (hard ceiling 150) with state separated into a co-located hook or pure helper",
-        "Registered via dynamic() in src/components/views/projects/registry.ts under 'projects/commit-scope-cli.md'",
-        "Interactive CLI flag toggles dynamically update a CommandPill command string and simulated terminal output",
-        "Does not copy AgentCliBuilder verbatim; reflects commit-scope-cli flags (--strict, --json, --allow-empty-scope) and exit codes",
-        "Consumes project.live telemetry with fallback defaults and zero new runtime npm dependencies",
-        "Complete EN and PT bilingual parity with zero TODO( markers and zero Breu token violations",
-        "Passes check-view.mts, pnpm verify:ci, and smoke-view.mts at 1440x900 and 390x844"
+      "expected_output": "A self-contained atomic CommitScopeCliProjectView folder registered via next/dynamic in registry.ts with interactive CLI flag toggles (--strict, --json, --allow-empty-scope, --config <path>) updating a CommandPill and deterministic terminal dry-run output covering exit codes 0, 1, and 2 plus workspace scope discovery.",
+      "expectations": [
+        "CommitScopeCliProjectView/index.tsx starts with 'use client', exports CommitScopeCliProjectView, and has 0 loose .tsx files",
+        "Every .ts and .tsx file is <= 100 lines (0 warnings and 0 errors in check-view.mts) with state separated into a co-located hook and pure helper modules",
+        "Registered under 'projects/commit-scope-cli.md' via dynamic() in registry.ts without modifying projects/index.ts, src/lib/, or package.json",
+        "Interactive toggles for --strict, --json, --allow-empty-scope, and --config dynamically update both CommandPill and simulated terminal output covering exit codes 0, 1, and 2",
+        "Does not copy AgentCliBuilder verbatim and does not invent undocumented flags or render remote shields.io <img> badges",
+        "Uses PROJECT_ACCENT_STYLES and consumes project.live telemetry with null-safe fallbacks",
+        "Complete EN and PT bilingual parity with 0 banned JSX patterns, 0 explicit any, and 0 sloplint FAIL/WARN hits",
+        "Passes check-view.mts, verify-conventions, unit tests, typecheck, and produces a grounded PR scorecard (>= 80/100, 0 Critical)"
       ]
     },
     {
-      "id": "css-theme-utility",
+      "id": 2,
+      "slug": "css-theme-utility",
       "name": "Visual CSS / Token Utility (optical-glass-css)",
       "archetype": "ui-css-utility",
-      "repo_context": {
-        "repo": "pedroab0/optical-glass-css",
-        "fileId": "projects/optical-glass-css.md",
-        "npmPackage": "optical-glass-css",
-        "language": "CSS",
-        "accent": "purple",
-        "summary": "Lightweight CSS utility preset for calibrated frosted surfaces, specular 1px borders, and reduced-transparency fallbacks.",
-        "features": [
-          "Elevation tiers: frame, chrome, panel, dialog",
-          "Blur & saturation presets with @media (prefers-reduced-transparency) fallback",
-          "Copyable Tailwind v4 @theme / CSS variable output"
-        ]
-      },
+      "files": [
+        "evals/fixtures/css-theme-utility/repo.json",
+        "evals/fixtures/css-theme-utility/package.json",
+        "evals/fixtures/css-theme-utility/README.md",
+        "evals/fixtures/css-theme-utility/tree.txt"
+      ],
       "prompt": "Build a custom interactive project view in this portfolio for pedroab0/optical-glass-css (projects/optical-glass-css.md).",
-      "expected_output": "An atomic OpticalGlassCssProjectView folder registered in registry.ts with an interactive elevation tier & reduced-transparency switcher that updates a live Breu-styled surface preview and generates a copyable CSS custom properties block via CodeSnippetPanel.",
-      "assertions": [
-        "Directory src/components/views/projects/OpticalGlassCssProjectView/index.tsx exists with 0 loose .tsx files",
-        "Every file is <= 100 lines (hard ceiling 150)",
-        "Registered via dynamic() in src/components/views/projects/registry.ts under 'projects/optical-glass-css.md'",
-        "Interactive elevation tier selector and reduced-transparency toggle mutate live preview classes/readouts and CodeSnippetPanel CSS output",
-        "Uses Breu semantic tokens exclusively in JSX (zero raw hex or rgba() styling literals)",
-        "Consumes project.live telemetry with null-safe fallbacks and full EN/PT parity",
-        "Passes check-view.mts, pnpm verify:ci, and smoke-view.mts with 0 console errors and 0 horizontal overflow"
+      "expected_output": "A self-contained atomic OpticalGlassCssProjectView folder registered via next/dynamic in registry.ts with an elevation tier selector (frame, chrome, panel, dialog), calibrated blur/saturation controls, specular 1px border & prefers-reduced-transparency fallback preview, and live copyable Tailwind v4 @theme / CSS custom property output.",
+      "expectations": [
+        "OpticalGlassCssProjectView/index.tsx starts with 'use client', exports OpticalGlassCssProjectView, and has 0 loose .tsx files",
+        "Every .ts and .tsx file is <= 100 lines (0 warnings and 0 errors in check-view.mts)",
+        "Registered under 'projects/optical-glass-css.md' via dynamic() in registry.ts without modifying projects/index.ts, src/lib/, or package.json",
+        "Elevation tier selector (frame, chrome, panel, dialog) and prefers-reduced-transparency toggle mutate the live preview and CodeSnippetPanel output (Tailwind v4 @theme & CSS variables)",
+        "Uses Breu semantic tokens and PROJECT_ACCENT_STYLES exclusively (zero raw hex/rgba literals, zero remote <img> badges, zero sloplint FAIL/WARN hits including F24 and 49)",
+        "Consumes project.live telemetry with null-safe fallbacks and full EN/PT bilingual parity",
+        "Passes check-view.mts, verify-conventions, unit tests, typecheck, and produces a grounded PR scorecard (>= 80/100, 0 Critical)"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "api-network-sdk",
+      "name": "Resilient Fetch & Circuit Breaker SDK (retry-pulse)",
+      "archetype": "api-network-sdk",
+      "files": [
+        "evals/fixtures/api-network-sdk/repo.json",
+        "evals/fixtures/api-network-sdk/package.json",
+        "evals/fixtures/api-network-sdk/README.md",
+        "evals/fixtures/api-network-sdk/tree.txt"
+      ],
+      "prompt": "O repo pedroab0/retry-pulse acabou de entrar pelo topic portfolio (projects/retry-pulse.md). Cria uma view interativa customizada pra ele seguindo o Breu Glass OS.",
+      "expected_output": "A self-contained atomic RetryPulseProjectView folder registered via next/dynamic in registry.ts with a deterministic offline retry/backoff + circuit-breaker timeline simulator (fault injection for 200, 503, 429 Retry-After, 404 non-retryable, and circuit open), strategy switcher (exponential, decorrelated-jitter, fixed), and synchronized createPulseClient() CodeSnippetPanel.",
+      "expectations": [
+        "RetryPulseProjectView/index.tsx starts with 'use client', exports RetryPulseProjectView, and has 0 loose .tsx files",
+        "Every .ts and .tsx file is <= 100 lines (0 warnings and 0 errors in check-view.mts) with pure simulation logic co-located outside JSX",
+        "Registered under 'projects/retry-pulse.md' via dynamic() in registry.ts without modifying projects/index.ts, src/lib/, or package.json",
+        "Interactive fault-injection simulator deterministically models retryable (429 Retry-After, 503) vs non-retryable (400/404) statuses, backoff strategies (exponential, decorrelated-jitter, fixed), and circuit-breaker state transitions (closed -> open -> half-open) with zero network calls or Math.random() hydration hazards",
+        "Synchronized CodeSnippetPanel updates createPulseClient() options in real time as simulator settings change",
+        "Respects repo.json stargazers_count=0 and missing downloads without fabricating star/download counts, and renders zero remote shields.io <img> badges",
+        "Uses PROJECT_ACCENT_STYLES, full EN/PT bilingual parity, and passes check-view.mts, verify-conventions, unit tests, typecheck, and 0 sloplint FAIL/WARN hits"
       ]
     }
   ]

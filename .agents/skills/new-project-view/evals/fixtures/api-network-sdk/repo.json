@@ -1,0 +1,11 @@
+{
+  "name": "retry-pulse",
+  "full_name": "pedroab0/retry-pulse",
+  "description": "Zero-dependency typed fetch wrapper with exponential backoff, decorrelated jitter, Retry-After header parsing, and an inline circuit breaker.",
+  "language": "TypeScript",
+  "stargazers_count": 0,
+  "default_branch": "main",
+  "topics": ["portfolio", "typescript", "fetch", "resilience", "circuit-breaker"],
+  "homepage": "",
+  "license": { "spdx_id": "MIT" }
+}

@@ -1,63 +1,73 @@
 ---
 name: new-project-view
 description: >-
-  Build or upgrade a bespoke interactive Breu Glass OS project view in this portfolio for a GitHub
-  repository (e.g., creating a custom lab, replacing GenericProjectView, scaffolding a new
-  *ProjectView folder, or registering a new showcase tab in src/components/views/projects/registry.ts).
-  Use whenever the user asks to add a custom project view, create an interactive lab/playground for a
-  repo, upgrade a discovered topic:portfolio project from GenericProjectView, or run the PR view
-  generation workflow (in English or Portuguese).
+  Create a new bespoke interactive Breu Glass OS project view in this portfolio for a GitHub
+  repository, or upgrade a repository currently rendered by GenericProjectView into a dedicated
+  custom *ProjectView registered in src/components/views/projects/registry.ts. Trigger whenever
+  the user asks to build a custom showcase tab, interactive lab, or playground for a GitHub
+  project (including newly discovered topic:portfolio repos), scaffold a new *ProjectView folder,
+  or execute the automated project-view PR generation workflow in English or Portuguese. Do NOT
+  trigger for bugfixes or small visual tweaks to existing flagship views or GenericProjectView,
+  for editing .portfolio.json metadata alone, for adding generic primitives in src/components/ui/,
+  or for non-project tabs (overview, career, education, stack, recommendations, contact).
 ---
 
 # New Project View (Breu Glass OS)
 
-Generate a bespoke, interactive project view for a public `pedroab0` GitHub repository that looks
-handcrafted alongside the four flagship labs (`BreuProjectView`, `SwrCatalystProjectView`,
+Build a bespoke, interactive project view for a public `pedroab0` GitHub repository that matches
+the craft of the four flagship labs (`BreuProjectView`, `SwrCatalystProjectView`,
 `AgentSkillsProjectView`, `CnpjVoProjectView`), strictly honoring `AGENTS.md` and the 4-layer
 verification protocol.
 
 ## Mandatory Pre-Read
 
-Before writing any code, read these bundled references:
-1. [`references/breu-design-spec.md`](references/breu-design-spec.md) — exact semantic tokens,
-   reusable primitives in `src/components/ui/`, and banned visual anti-patterns.
-2. [`references/interactive-patterns.md`](references/interactive-patterns.md) — domain-specific
-   interactive lab archetypes and anti-cloning rules.
+Before designing or writing any code, read the three bundled references:
+1. [`references/breu-design-spec.md`](references/breu-design-spec.md) — Breu semantic tokens,
+   `PROJECT_ACCENT_STYLES`, reusable `src/components/ui/` primitives, `sloplint` traps, and banned
+   visual anti-patterns.
+2. [`references/interactive-patterns.md`](references/interactive-patterns.md) — 4 domain-specific
+   interactive lab archetypes, anti-cloning boundaries, grounding, and accessibility/hydration rules.
 3. [`references/rubric.md`](references/rubric.md) — 0–100 objective grading rubric (pass floor:
    **>= 80** with **zero Critical failures**).
 
 ## Step-by-Step Workflow
 
-### Step 1: Inspect the Target Repository
-Gather real evidence from the repository before designing anything (via `gh api`, GitHub REST API,
-or local checkout when available):
-- Repository metadata (`name`, `description`, `language`, `topics`, `homepage`, `license`, `default_branch`).
-- `README.md` (problem statement, architecture, CLI/API examples, edge cases).
-- `package.json` or primary manifest (`name`, `version`, `bin`, `exports`, `dependencies`).
-- 2–4 core source files to understand real domain mechanics (types, algorithms, CLI flags, tokens).
-- Optional `.portfolio.json` manifest if present.
+### Step 1: Inspect Real Repository Evidence
+Gather grounded facts before designing anything. Check sources in this priority order:
+1. **`.tmp/repo-context/` first (CI / fixture mode):** If `.tmp/repo-context/` exists (`repo.json`,
+   `README.md`, `package.json`, `portfolio.json`, `tree.txt`), read those local files directly —
+   avoid redundant `gh api` calls when the workflow or eval harness already fetched context.
+2. **Local checkout or GitHub API (interactive mode):** Otherwise inspect via local checkout or
+   `gh api repos/pedroab0/<repo>` (metadata, `README.md`, `package.json`, `.portfolio.json`, and
+   2–4 core source files to understand real domain mechanics, CLI flags, types, or edge cases).
 
-Never invent metrics, download counts, benchmarks, or features not grounded in the repo.
+**Grounding rule:** Every CLI flag, parser type, exit code, version, license, dependency count, or
+metric shown in the view must come from actual repository evidence or `project.live`. Never invent
+star counts, download totals, benchmarks, or undocumented options, and never render remote badge
+images (`https://img.shields.io/...`, etc.) from READMEs — remote `<img>` URLs violate the app's
+strict CSP (`img-src 'self' data: https://images.credly.com`).
 
 ### Step 2: Design a Domain-Specific Interactive Lab
-Select **1–2 genuine interactive elements** mapped to the repository's real domain using
+Select **1–2 genuine interactive moments** tailored to what this repository actually does using
 `references/interactive-patterns.md`:
-- Prefer dogfooding pure zero-dependency browser-safe logic when feasible (keep runtime deps at 0).
-- Never duplicate `<GenericProjectView />` (static metadata + bullets only is an automatic failure).
-- Never clone an existing flagship lab's UI verbatim (`BreuSwatchGrid`, `SwrMutationSimulator`,
+- Prefer dogfooding pure zero-dependency browser-safe TypeScript logic co-located inside the view
+  folder (add **zero** runtime npm dependencies).
+- Never replicate `<GenericProjectView />` (static metadata + bullets only fails the rubric) and
+  never clone a flagship lab verbatim (`BreuSwatchGrid`, `SwrMutationSimulator`,
   `AgentCliBuilder`, `CnpjPlayground`).
-- Every interactive control must mutate visible state/DOM deterministically without network calls.
+- Every interactive control must mutate visible state/DOM deterministically with zero network calls
+  and deterministic initial state (no `Math.random()` or `Date.now()` on first render).
 
-### Step 3: Scaffold the Atomic View Folder
-Create `src/components/views/projects/<PascalName>ProjectView/` following the folder-per-component
-template in `AGENTS.md`:
+### Step 3: Scaffold the Self-Contained Atomic View Folder
+Create `src/components/views/projects/<PascalName>ProjectView/` using the recursive
+folder-per-component structure from `AGENTS.md`:
 
 ```text
 src/components/views/projects/<PascalName>ProjectView/
-├── index.tsx              # Thin presentation view consuming CustomProjectViewProps (<= 100 lines)
-├── types.ts               # View props (extends CustomProjectViewProps) & local domain types
-├── helpers.ts             # Optional co-located pure logic/simulation module (keep self-contained; do not create new src/lib/ folders)
-├── use*.ts                # Optional co-located stateful hook (SoC)
+├── index.tsx              # 'use client', named export <PascalName>ProjectView (<= 100 lines)
+├── types.ts               # Extends CustomProjectViewProps from '../registry' + local domain types
+├── helpers.ts             # Optional co-located pure logic/presets/formatters (<= 100 lines each)
+├── use*.ts                # Optional co-located stateful hook (<= 100 lines)
 └── components/
     ├── index.ts           # Barrel exporting atomic children
     └── <ChildName>/
@@ -65,20 +75,34 @@ src/components/views/projects/<PascalName>ProjectView/
         └── types.ts
 ```
 
-Hard architectural constraints:
-- **0 loose `.tsx` files** outside `index.tsx` anywhere under `src/components/`.
-- **Atomic file budget:** target **<= 100 lines** per `.tsx`/`.ts` file (hard ceiling **150 lines**).
-- **Live telemetry (`project.live`):** consume `project.live.stars`, `latestRelease`, `npmVersion`,
-  `dependencyCount`, `license`, and `downloads` with resilient static fallbacks (never crash when null).
-- **Full EN / PT parity:** translate every visible label, aria-label, preset, error state, and empty
-  state via `lang === 'en'` / `[lang]`. Leave **zero** `TODO(pt)` or placeholder markers.
-- **Strict Breu visual hygiene:** semantic tokens only (`bg-canvas`, `bg-panel`, `text-ink`,
-  `text-syn-*`, `bg-tint-*`, `border-hairline`), zero raw hex/rgba styling, zero `transition-all`,
-  zero `dangerouslySetInnerHTML`, zero em-dashes (`—`), zero multi-dot chains (`A · B · C`), zero
-  remote README images (preserve CSP `img-src 'self' data: https://images.credly.com`).
+Key architectural rules (and why they matter):
+- **0 loose `.tsx` files** outside `index.tsx` anywhere under `src/components/` — CI fails on any
+  loose `.tsx` file.
+- **File budget <= 100 lines** for every `.tsx` and `.ts` file (hard ceiling **150 lines**) —
+  `check-view.mts` warns above 100 lines and fails above 150 lines; split presets, pure logic, and
+  sub-panes early so every module stays focused and reviewable.
+- **`'use client'` + matching named export:** Root `index.tsx` must start with `'use client';` and
+  export `function <PascalName>ProjectView` matching the folder name so `registry.ts` dynamic
+  import resolution never breaks at runtime.
+- **Self-contained PR scope:** Keep all helpers, hooks, and presets inside
+  `src/components/views/projects/<PascalName>ProjectView/`. Do not create new `src/lib/` folders,
+  do not import sibling `*ProjectView` folders or `workspace/`/`modals/`, and do not add npm deps.
+- **Dynamic accent & live telemetry (`project.live`):** Resolve accent tokens via
+  `PROJECT_ACCENT_STYLES[project.accent]` (`@/data/accents`) with a fallback accent so `.portfolio.json`
+  accent overrides stay in sync. Consume `project.live` (`stars`, `latestRelease`, `npmVersion`,
+  `dependencyCount`, `license`, `downloads`) with null-safe fallbacks, and render `<DownloadCounter />`
+  only when `downloads && downloads.total > 0`. When displaying stack chips, wire `onSelectSkill`
+  from `CustomProjectViewProps` so chips cross-link to `stack.json`.
+- **Full EN / PT parity:** Localize every heading, button, preset, diagnostic message, error state,
+  empty state, and `aria-label` via `lang === 'en'` / `[lang]`. Leave zero `TODO(` markers.
+- **Breu visual & `sloplint` hygiene:** Use Breu semantic tokens exclusively (zero raw hex/`rgba()`,
+  zero `transition-all`, zero `dangerouslySetInnerHTML`, zero em-dashes `—`, zero `A · B · C`
+  dot chains, zero `uppercase tracking-widest` shouting labels, zero `any` types). Keep prose words
+  in body sans and reserve `font-mono` for code, paths, CLI flags, and numeric values (`tnum`) so
+  `sloplint` stays clean (`0 FAIL`, `0 WARN`).
 
-### Step 4: Register One Line in `registry.ts`
-Add a single lazy-loaded `next/dynamic` entry in `src/components/views/projects/registry.ts`:
+### Step 4: Register One Entry in `registry.ts`
+Add a single lazy `next/dynamic` import and registry key in `src/components/views/projects/registry.ts`:
 
 ```ts
 const <PascalName>ProjectView = dynamic<CustomProjectViewProps>(() =>
@@ -87,59 +111,68 @@ const <PascalName>ProjectView = dynamic<CustomProjectViewProps>(() =>
 
 export const PROJECT_VIEW_REGISTRY: Record<string, ComponentType<CustomProjectViewProps>> = {
   // ...existing entries
-  'projects/<repo-slug>.md': <PascalName>ProjectView,
+  'projects/<file-name>': <PascalName>ProjectView,
 };
 ```
 
-Do not touch `WorkspaceViewRenderer`, `ExplorerTree`, `CommandPalette`, or `Terminal` — they all
-discover registered views automatically through `PROJECT_VIEW_REGISTRY` and `WorkspaceCatalog`.
+**Do not touch `src/components/views/projects/index.ts`**, `WorkspaceViewRenderer`, `ExplorerTree`,
+`CommandPalette`, or `Terminal`. Views are discovered automatically through `PROJECT_VIEW_REGISTRY`
+and `WorkspaceCatalog`, and `.github/workflows/generate-project-view.yml` intentionally stages only
+`<PascalName>ProjectView/` and `registry.ts` so automated PRs stay minimal and conflict-free.
 
 ### Step 5: Execute the 4-Layer Quality & Evaluation Protocol
 
-Run every layer in order and fix all failures before finalizing or opening a PR:
+Run every applicable layer in order and fix all errors and warnings before finalizing:
 
-1. **Layer 1 — Deterministic per-view & repo gates:**
+1. **Layer 1 — Deterministic per-view & repo CI gates:**
    ```bash
    node .agents/skills/new-project-view/scripts/check-view.mts src/components/views/projects/<PascalName>ProjectView
    pnpm verify:ci
    ```
-   When running locally with Hallmark installed, also run:
+   Confirm `check-view.mts` prints **PASS** with **0 errors and 0 warnings** (every file <= 100 lines).
+   When running locally with Hallmark installed, run `sloplint.mjs` on the full `src` tree (not on a
+   single subfolder, because global `:focus-visible` rules live in `src/app/styles/base.css`):
    ```bash
    node ~/.agents/skills/hallmark/scripts/sloplint.mjs src --scope app --genre modern-minimal
    ```
-2. **Layer 2 — Real browser smoke & visual gate (Playwright):**
-   Start the built app (`pnpm start -p 3098`) and run:
+   Note: `sloplint.mjs` may exit non-zero due to pre-existing repo-wide `REFLEX` hints; the required
+   gate is **0 FAIL** repo-wide and **0 FAIL / 0 WARN** inside your new `<PascalName>ProjectView`.
+2. **Layer 2 — Real browser smoke & screenshot gate (Playwright, for live catalog repos):**
+   When the target repository is present in `WorkspaceCatalog` (published on GitHub with
+   `topic:portfolio` or in `baselines.ts`), start the built app (`pnpm start -p 3098`) and run:
    ```bash
-   node scripts/smoke-view.mts --file=projects/<repo-slug>.md --url=http://localhost:3098 --out=.tmp/smoke
+   node scripts/smoke-view.mts --file=projects/<file-name> --url=http://localhost:3098 --out=.tmp/smoke --expect-custom
    ```
    Confirm **0 console/page errors**, **0 horizontal overflow** at desktop (`1440x900`) and mobile
    (`390x844`) across EN & PT, interactive control responsiveness, and inspect the saved PNGs.
-3. **Layer 3 — Skill benchmark & trigger maintenance (when editing this skill):**
-   Validate changes against `evals/evals.json` (3 synthetic repo archetypes) and
-   `evals/trigger-evals.json` (16 EN/PT trigger prompts).
-4. **Layer 4 — PR Scorecard self-assessment:**
-   Grade the finished view honestly against `references/rubric.md`. If total score < **80 / 100** or
-   any Critical failure is present, iterate before opening the PR.
+   (For offline/synthetic benchmark repos not yet published on GitHub, note that `smoke-view.mts`
+   runs in CI once the repo is live.)
+3. **Layer 3 — Skill benchmark & trigger maintenance (only when editing this skill):**
+   Validate skill edits against `evals/evals.json` (4 archetypes with `.tmp/repo-context/` fixtures
+   under `evals/fixtures/`) and `evals/trigger-evals.json` (20 EN/PT positive & near-miss prompts).
+4. **Layer 4 — Honest PR Scorecard self-assessment:**
+   Grade the finished view against `references/rubric.md`. If total score < **80 / 100** or any
+   Critical failure exists, iterate before opening the PR.
 
 ## PR Scorecard Template
 
-Include this filled scorecard in the Pull Request description (or final summary):
+Write this filled scorecard to `.tmp/pr-scorecard.md` (in CI) or include it in the PR/final summary:
 
 ```markdown
 ## Project View Scorecard — `<PascalName>ProjectView`
 
-- **Target repo:** `pedroab0/<repo-slug>` (`projects/<repo-slug>.md`)
+- **Target repo:** `pedroab0/<repo-slug>` (`projects/<file-name>`)
 - **Interactive lab rationale:** <1–2 sentences explaining why this lab fits the repo's unique mechanics>
 
 ### Deterministic & Browser Gates
-- [x] `check-view.mts`: PASS (<N> files, max <L> lines)
+- [x] `check-view.mts`: PASS (<N> files, max <L> lines, 0 errors, 0 warnings)
 - [x] `pnpm verify:ci`: PASS (conventions + unit tests + typecheck + next build)
 - [x] `scripts/smoke-view.mts`: PASS (desktop 1440x900 & mobile 390x844, EN & PT, 0 console errors, 0 overflow)
 
 ### Rubric Self-Assessment (`references/rubric.md`)
 | Criterion | Score | Notes |
 |---|---:|---|
-| Domain Specificity (30) | /30 | |
+| Domain Specificity & Grounding (30) | /30 | |
 | Interactive Depth (25) | /25 | |
 | Breu Visual Fidelity (20) | /20 | |
 | Architecture & Code Quality (15) | /15 | |

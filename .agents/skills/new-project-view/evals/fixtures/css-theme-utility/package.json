@@ -1,0 +1,10 @@
+{
+  "name": "optical-glass-css",
+  "version": "1.0.3",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/optical-glass.css",
+    "./tailwind": "./dist/tailwind-theme.css"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@pedroab0/env-guard",
+  "version": "1.2.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {}
+}

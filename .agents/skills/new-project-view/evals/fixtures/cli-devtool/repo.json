@@ -1,0 +1,11 @@
+{
+  "name": "commit-scope-cli",
+  "full_name": "pedroab0/commit-scope-cli",
+  "description": "Fast zero-dependency CLI that validates Conventional Commit scopes against monorepo workspace packages in pre-commit hooks.",
+  "language": "TypeScript",
+  "stargazers_count": 9,
+  "default_branch": "main",
+  "topics": ["portfolio", "cli", "monorepo", "pnpm", "conventional-commits"],
+  "homepage": "",
+  "license": { "spdx_id": "MIT" }
+}

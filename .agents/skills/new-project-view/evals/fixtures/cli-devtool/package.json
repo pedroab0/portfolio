@@ -1,0 +1,10 @@
+{
+  "name": "@pedroab0/commit-scope",
+  "version": "0.8.4",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "commit-scope": "./dist/cli.js"
+  },
+  "dependencies": {}
+}
