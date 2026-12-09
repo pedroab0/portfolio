@@ -1,0 +1,43 @@
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-editor: var(--color-editor);
+  --color-chrome: var(--color-chrome);
+  --color-chrome-elevated: var(--color-chrome-elevated);
+  --color-panel: var(--color-panel);
+  --color-panel-hover: var(--color-panel-hover);
+  --color-panel-active: var(--color-panel-active);
+  --color-input: var(--color-input);
+
+  --color-hairline: var(--color-border);
+  --color-hairline-subtle: var(--color-border-subtle);
+  --color-hairline-strong: var(--color-border-strong);
+
+  --color-ink: var(--color-ink);
+  --color-ink-secondary: var(--color-ink-secondary);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-dim: var(--color-ink-dim);
+  --color-line-number: var(--color-line-number);
+  --color-ink-inverse: var(--color-ink-inverse);
+
+  --color-syn-comment: var(--color-syn-comment);
+  --color-syn-cyan: var(--color-syn-cyan);
+  --color-syn-green: var(--color-syn-green);
+  --color-syn-orange: var(--color-syn-orange);
+  --color-syn-pink: var(--color-syn-pink);
+  --color-syn-purple: var(--color-syn-purple);
+  --color-syn-red: var(--color-syn-red);
+  --color-syn-yellow: var(--color-syn-yellow);
+  --color-syn-blue: var(--color-syn-blue);
+
+  --color-tint-cyan: var(--color-tint-cyan);
+  --color-tint-green: var(--color-tint-green);
+  --color-tint-orange: var(--color-tint-orange);
+  --color-tint-pink: var(--color-tint-pink);
+  --color-tint-purple: var(--color-tint-purple);
+  --color-tint-red: var(--color-tint-red);
+  --color-tint-yellow: var(--color-tint-yellow);
+  --color-tint-blue: var(--color-tint-blue);
+
+  --font-sans: var(--font-sans-family);
+  --font-mono: var(--font-mono-family);
+}

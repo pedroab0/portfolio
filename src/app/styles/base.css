@@ -1,0 +1,151 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Breu Glass OS (custom) · scope: app · v2.0.0
+ * critique: Interactive glass developer workspace on #000000 with explorer, multi-tab workbench, live Breu preview, status bar, and native dialog command palette.
+ * waive: 7b (surface: absolute #000000 is the core identity of Pedro Barbosa's Breu theme)
+ * waive: 47a (minimal workspace window chrome is explicitly requested by the Breu Glass OS design)
+ * waive: 64 (IDE filenames, file paths, git branch, and status bar chrome use monospace as their material)
+ */
+
+/* Base document hygiene */
+html {
+  color-scheme: dark;
+  accent-color: var(--color-syn-cyan);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+  font-family: var(--font-sans-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--font-sans-family);
+}
+
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-ink);
+}
+
+/* Instant keyboard focus visibility & disabled clarity */
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-syn-cyan);
+  outline-offset: 2px;
+  transition: none;
+}
+
+:where(button, input):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Scrollbar theming (modern standard + WebKit fallback) */
+.breu-scroll {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: auto;
+}
+
+@supports not (scrollbar-color: auto) {
+  .breu-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .breu-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  .breu-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Restrained state transitions (transform/opacity/colors only) */
+.ui-interactive {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-standard);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.chrome-noselect {
+  user-select: none;
+}
+
+.safe-pb {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+/* Scoped same-document View Transition for the editor pane */
+.breu-editor-stage {
+  view-transition-name: workspace-editor;
+}
+
+.breu-mobile-dock {
+  view-transition-name: mobile-dock;
+}
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(workspace-editor) {
+  z-index: 1;
+}
+
+::view-transition-old(workspace-editor),
+::view-transition-new(workspace-editor) {
+  animation-duration: var(--dur-short);
+  animation-timing-function: var(--ease-standard);
+}
+
+::view-transition-group(mobile-dock) {
+  z-index: 40;
+  animation: none;
+}
+
+::view-transition-old(mobile-dock),
+::view-transition-new(mobile-dock) {
+  animation: none;
+}
+
+::view-transition-old(mobile-dock) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

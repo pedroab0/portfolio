@@ -1,0 +1,74 @@
+:root {
+  /* Core canvas & smoked optical glass surfaces (Breu palette) */
+  --color-canvas: #000000;
+  --color-editor: rgba(3, 4, 6, 0.88);
+  --color-chrome: rgba(11, 13, 17, 0.78);
+  --color-chrome-elevated: rgba(17, 20, 26, 0.84);
+  --color-panel: rgba(13, 15, 20, 0.72);
+  --color-panel-hover: rgba(24, 28, 36, 0.82);
+  --color-panel-active: rgba(33, 37, 43, 0.92);
+  --color-input: rgba(19, 22, 31, 0.88);
+  --color-scrim: rgba(0, 0, 0, 0.72);
+
+  /* Crisp 1px specular glass borders */
+  --color-border: rgba(248, 248, 242, 0.09);
+  --color-border-subtle: rgba(248, 248, 242, 0.055);
+  --color-border-strong: rgba(248, 248, 242, 0.19);
+  --color-specular: rgba(248, 248, 242, 0.105);
+  --color-grid-line: rgba(248, 248, 242, 0.036);
+  --color-shadow-dialog: rgba(0, 0, 0, 0.92);
+
+  /* Foreground & readable contrast hierarchy on dark */
+  --color-ink: #F8F8F2;
+  --color-ink-secondary: #D7DAE0;
+  --color-ink-muted: #9DA5B4;
+  --color-ink-dim: #7C8598;
+  --color-line-number: #596377;
+  --color-ink-inverse: #000000;
+
+  /* Breu semantic syntax & workspace accents (from breu.yml) */
+  --color-syn-comment: #7688BD;
+  --color-syn-cyan: #8BE9FD;
+  --color-syn-green: #50FA7B;
+  --color-syn-orange: #FFB86C;
+  --color-syn-pink: #FF79C6;
+  --color-syn-purple: #BD93F9;
+  --color-syn-red: #FF5555;
+  --color-syn-yellow: #F1FA8C;
+  --color-syn-blue: #179FFF;
+
+  /* Translucent semantic tints (restrained, functional) */
+  --color-tint-cyan: rgba(139, 233, 253, 0.11);
+  --color-tint-green: rgba(80, 250, 123, 0.11);
+  --color-tint-orange: rgba(255, 184, 108, 0.11);
+  --color-tint-pink: rgba(255, 121, 198, 0.11);
+  --color-tint-purple: rgba(189, 147, 249, 0.11);
+  --color-tint-red: rgba(255, 85, 85, 0.12);
+  --color-tint-yellow: rgba(241, 250, 140, 0.12);
+  --color-tint-blue: rgba(23, 159, 255, 0.12);
+
+  /* Optical refraction bars behind outer glass chrome */
+  --color-refract-cyan: rgba(139, 233, 253, 0.22);
+  --color-refract-green: rgba(80, 250, 123, 0.14);
+  --color-refract-orange: rgba(255, 184, 108, 0.12);
+  --color-spotlight: rgba(139, 233, 253, 0.075);
+
+  /* Selection & scrollbars (WCAG >= 3:1 thumb vs track) */
+  --color-selection: #44475A;
+  --scrollbar-thumb: #5A6375;
+  --scrollbar-track: #08090C;
+
+  /* Radii */
+  --radius-window: 14px;
+  --radius-panel: 10px;
+  --radius-control: 7px;
+
+  /* Motion tokens (state, not ornament) */
+  --dur-micro: 110ms;
+  --dur-short: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Typography */
+  --font-sans-family: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}

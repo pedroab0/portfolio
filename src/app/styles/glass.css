@@ -1,0 +1,147 @@
+/* Optical frosted glass utilities */
+.glass-frame {
+  background-color: var(--color-editor);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 var(--color-specular);
+}
+
+.glass-chrome {
+  background-color: var(--color-chrome);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.glass-panel {
+  background-color: var(--color-panel);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 var(--color-specular);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-panel[data-spot-active="true"] {
+    background-image: radial-gradient(
+      260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--color-spotlight),
+      transparent 70%
+    );
+  }
+}
+
+.glass-dialog {
+  background-color: var(--color-chrome-elevated);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid var(--color-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--color-specular),
+    0 24px 72px var(--color-shadow-dialog);
+}
+
+/* Architectural coordinate backdrop on pure #000000 */
+.breu-backdrop-grid {
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle horizontal optical light beam refracted behind top glass edge */
+.breu-refract-rail-top {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-refract-cyan) 22%,
+    var(--color-refract-green) 50%,
+    var(--color-refract-orange) 78%,
+    transparent 100%
+  );
+}
+
+/* Native <dialog> modal scroll containment & safe open display */
+dialog.breu-modal {
+  padding: 0;
+  margin: auto;
+  color: var(--color-ink);
+  background: transparent;
+  border: none;
+  max-width: min(620px, calc(100% - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.breu-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.breu-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.breu-modal::backdrop,
+dialog.breu-drawer::backdrop {
+  background-color: var(--color-scrim);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native left-docked <dialog> drawer for mobile explorer */
+dialog.breu-drawer {
+  padding: 0;
+  margin: 0;
+  inset: 0 auto 0 0;
+  width: min(270px, 82vw);
+  max-width: 82vw;
+  height: 100svh;
+  max-height: 100svh;
+  color: var(--color-ink);
+  background: transparent;
+  border: none;
+  overflow: hidden;
+}
+
+dialog.breu-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.breu-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+/* Native StatusBar Popover with progressive CSS Anchor Positioning */
+[popover].breu-status-popover {
+  padding: 0;
+  color: var(--color-ink);
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+
+@supports (position-area: block-start) and (anchor-name: --a) {
+  .breu-status-anchor {
+    anchor-name: --breu-branch-status;
+  }
+
+  [popover].breu-status-popover {
+    position-anchor: --breu-branch-status;
+    inset: auto;
+    margin: 0 0 8px 0;
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not ((position-area: block-start) and (anchor-name: --a)) {
+  [popover].breu-status-popover {
+    position: fixed;
+    inset: auto auto 40px 16px;
+    margin: 0;
+  }
+}
