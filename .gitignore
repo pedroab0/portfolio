@@ -11,3 +11,4 @@ next-env.d.ts
 sources/*
 docs/superpowers
 scripts/linkedin-sync.config.json
+.vercel
