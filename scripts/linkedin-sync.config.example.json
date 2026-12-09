@@ -1,0 +1,15 @@
+{
+  "excludeOpenEndedPositions": true,
+  "excludeCompanies": [
+    "Undisclosed Employer Example"
+  ],
+  "allowCompanies": [
+    "Kivid"
+  ],
+  "dateOverrides": {
+    "Kivid": {
+      "en": "Mar 2024 – 2026",
+      "pt": "Mar 2024 – 2026"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+set -eu
+
+echo "[pre-commit] Running conventions, typecheck, and unit tests..."
+node scripts/verify-conventions.mts
+pnpm typecheck
+pnpm test

@@ -1,0 +1,298 @@
+name: Generate Custom Project View
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo_name:
+        description: Target public GitHub repository name under pedroab0 (leave empty to auto-discover first pending topic:portfolio repo)
+        required: false
+        type: string
+      custom_brief:
+        description: Optional focus notes or interactive lab ideas for this project view
+        required: false
+        type: string
+  repository_dispatch:
+    types: [portfolio-project-added]
+  schedule:
+    - cron: '0 9 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: generate-project-view
+  cancel-in-progress: false
+
+jobs:
+  generate-view:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_OWNER: pedroab0
+      PORTFOLIO_GITHUB_TOPIC: ${{ vars.PORTFOLIO_GITHUB_TOPIC || 'portfolio' }}
+    steps:
+      - name: Checkout portfolio repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve target repository (idempotent)
+        id: resolve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REPO: ${{ inputs.repo_name }}
+          DISPATCH_REPO: ${{ github.event.client_payload.repo }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
+          import { appendFileSync, readFileSync } from 'node:fs';
+
+          const owner = process.env.GITHUB_OWNER || 'pedroab0';
+          const topic = (process.env.PORTFOLIO_GITHUB_TOPIC || 'portfolio').toLowerCase();
+          const registrySrc = readFileSync('src/components/views/projects/registry.ts', 'utf8');
+          const flagshipAliases = new Map([
+            ['breu', 'projects/breu.theme'],
+            ['swr-catalyst', 'projects/swr-catalyst.ts'],
+            ['skills', 'projects/agent-skills.md'],
+            ['cnpj-vo', 'projects/cnpj-vo.ts'],
+          ]);
+
+          const toPascal = (slug) =>
+            slug
+              .split(/[^A-Za-z0-9]+/)
+              .filter(Boolean)
+              .map((part) => part[0].toUpperCase() + part.slice(1))
+              .join('');
+
+          const resolveFileId = async (slug, defaultBranch = 'main') => {
+            const alias = flagshipAliases.get(slug);
+            if (alias) return alias;
+            const branch = (defaultBranch || 'main').trim() || 'main';
+            const url = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(slug)}/${encodeURIComponent(branch)}/.portfolio.json`;
+            try {
+              const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+              if (res.ok) {
+                const manifest = await res.json();
+                const rawName = typeof manifest?.fileName === 'string' ? manifest.fileName.trim().slice(0, 80) : '';
+                if (rawName && /^[A-Za-z0-9._-]+$/.test(rawName) && !rawName.includes('..') && rawName !== '.') {
+                  return `projects/${rawName}`;
+                }
+              }
+            } catch {
+              // 404, timeout, or invalid JSON falls back to default <slug>.md
+            }
+            return `projects/${slug}.md`;
+          };
+
+          const isRegistered = (slug, resolvedFileId) =>
+            registrySrc.includes(`'${resolvedFileId}'`) ||
+            registrySrc.includes(`"${resolvedFileId}"`) ||
+            registrySrc.includes(`./${toPascal(slug)}ProjectView`);
+
+          const hasOpenPr = (slug) => {
+            const out = execFileSync(
+              'gh',
+              ['pr', 'list', '--state', 'open', '--head', `feat/project-view-${slug}`, '--json', 'number'],
+              { encoding: 'utf8' }
+            );
+            return JSON.parse(out).length > 0;
+          };
+
+          const writeOut = (entries) => {
+            const lines = Object.entries(entries).map(([k, v]) => `${k}=${v}`);
+            appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join('\n')}\n`);
+          };
+
+          const explicit = (process.env.INPUT_REPO || process.env.DISPATCH_REPO || '').trim();
+          let target = '';
+          let fileId = '';
+
+          if (explicit) {
+            if (!/^[A-Za-z0-9._-]+$/.test(explicit) || explicit.includes('..') || explicit === '.') {
+              throw new Error(`Invalid repository name: ${explicit}`);
+            }
+            let defaultBranch = 'main';
+            try {
+              const branchOut = execFileSync(
+                'gh',
+                ['api', `repos/${owner}/${explicit}`, '--jq', '.default_branch'],
+                { encoding: 'utf8' }
+              ).trim();
+              if (branchOut) defaultBranch = branchOut;
+            } catch {
+              // Fallback to main if repo metadata lookup fails
+            }
+            const resolvedFileId = await resolveFileId(explicit, defaultBranch);
+            if (isRegistered(explicit, resolvedFileId) || hasOpenPr(explicit)) {
+              console.log(`Skipping ${explicit}: already registered in registry.ts or open PR exists.`);
+              writeOut({ should_run: 'false' });
+              process.exit(0);
+            }
+            target = explicit;
+            fileId = resolvedFileId;
+          } else {
+            const raw = execFileSync(
+              'gh',
+              ['api', `users/${owner}/repos?type=owner&per_page=100&sort=pushed`],
+              { encoding: 'utf8' }
+            );
+            const repos = JSON.parse(raw);
+            for (const r of repos) {
+              if (
+                r.private ||
+                r.fork ||
+                r.archived ||
+                !Array.isArray(r.topics) ||
+                !r.topics.some((t) => String(t).toLowerCase() === topic)
+              ) {
+                continue;
+              }
+              const candidateFileId = await resolveFileId(r.name, r.default_branch || 'main');
+              if (isRegistered(r.name, candidateFileId) || hasOpenPr(r.name)) {
+                continue;
+              }
+              target = r.name;
+              fileId = candidateFileId;
+              break;
+            }
+            if (!target) {
+              console.log('No pending topic:portfolio repositories need a custom view.');
+              writeOut({ should_run: 'false' });
+              process.exit(0);
+            }
+          }
+
+          const viewName = `${toPascal(target)}ProjectView`;
+          console.log(`Selected repo: ${owner}/${target} -> ${viewName} (${fileId})`);
+          writeOut({
+            should_run: 'true',
+            repo_name: target,
+            view_name: viewName,
+            file_id: fileId,
+            branch_name: `feat/project-view-${target}`,
+          });
+          EOF
+
+      - name: Fetch target repository context
+        if: steps.resolve.outputs.should_run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_NAME: ${{ steps.resolve.outputs.repo_name }}
+        run: |
+          mkdir -p .tmp/repo-context
+          gh api "repos/${GITHUB_OWNER}/${REPO_NAME}" > .tmp/repo-context/repo.json
+          gh api "repos/${GITHUB_OWNER}/${REPO_NAME}/readme" -H "Accept: application/vnd.github.raw+json" > .tmp/repo-context/README.md 2>/dev/null || rm -f .tmp/repo-context/README.md
+          gh api "repos/${GITHUB_OWNER}/${REPO_NAME}/contents/package.json" -H "Accept: application/vnd.github.raw+json" > .tmp/repo-context/package.json 2>/dev/null || rm -f .tmp/repo-context/package.json
+          gh api "repos/${GITHUB_OWNER}/${REPO_NAME}/contents/.portfolio.json" -H "Accept: application/vnd.github.raw+json" > .tmp/repo-context/portfolio.json 2>/dev/null || rm -f .tmp/repo-context/portfolio.json
+          gh api "repos/${GITHUB_OWNER}/${REPO_NAME}/contents" --jq '.[].path' > .tmp/repo-context/tree.txt 2>/dev/null || rm -f .tmp/repo-context/tree.txt
+
+      - name: Generate bespoke project view with Gemini CLI
+        if: steps.resolve.outputs.should_run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REPO_NAME: ${{ steps.resolve.outputs.repo_name }}
+          VIEW_NAME: ${{ steps.resolve.outputs.view_name }}
+          FILE_ID: ${{ steps.resolve.outputs.file_id }}
+          CUSTOM_BRIEF: ${{ inputs.custom_brief }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is not configured." >&2
+            exit 1
+          fi
+          PROMPT=$(cat <<EOF
+          Follow .agents/skills/new-project-view/SKILL.md and all files in .agents/skills/new-project-view/references/ strictly.
+          Build a bespoke interactive Breu Glass OS project view for ${GITHUB_OWNER}/${REPO_NAME}:
+          - Target folder: src/components/views/projects/${VIEW_NAME}/
+          - Registry key: ${FILE_ID} in src/components/views/projects/registry.ts
+          - Fetched repository context files are in .tmp/repo-context/ (repo.json, README.md, package.json, portfolio.json, tree.txt).
+          - Additional brief (optional): ${CUSTOM_BRIEF:-None}
+          Write a concise PR scorecard to .tmp/pr-scorecard.md using the PR Scorecard Template in SKILL.md.
+          Keep all new helper, hook, and domain files self-contained inside src/components/views/projects/${VIEW_NAME}/ (do not create new src/lib/ folders).
+          Do not add any runtime npm dependencies.
+          EOF
+          )
+          npx --yes @google/gemini-cli --yolo -p "$PROMPT"
+
+      - name: Layer 1 — Deterministic per-view and repo CI verification
+        if: steps.resolve.outputs.should_run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VIEW_NAME: ${{ steps.resolve.outputs.view_name }}
+        run: |
+          node .agents/skills/new-project-view/scripts/check-view.mts "src/components/views/projects/${VIEW_NAME}"
+          pnpm verify:ci
+
+      - name: Layer 2 — Playwright browser smoke & screenshot capture
+        if: steps.resolve.outputs.should_run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILE_ID: ${{ steps.resolve.outputs.file_id }}
+        run: |
+          mkdir -p /tmp/pw-smoke
+          npm --prefix /tmp/pw-smoke install --no-audit --no-fund playwright
+          /tmp/pw-smoke/node_modules/.bin/playwright install --with-deps chromium
+          pnpm start -p 3098 > .tmp/next-start.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3098 >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          NODE_PATH=/tmp/pw-smoke/node_modules node scripts/smoke-view.mts --file="${FILE_ID}" --url="http://localhost:3098" --out=".tmp/smoke" --expect-custom
+
+      - name: Upload Playwright smoke screenshots
+        if: steps.resolve.outputs.should_run == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots-${{ steps.resolve.outputs.repo_name }}
+          path: .tmp/smoke/*.png
+          if-no-files-found: ignore
+
+      - name: Open Pull Request with Scorecard
+        if: steps.resolve.outputs.should_run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_NAME: ${{ steps.resolve.outputs.repo_name }}
+          VIEW_NAME: ${{ steps.resolve.outputs.view_name }}
+          FILE_ID: ${{ steps.resolve.outputs.file_id }}
+          BRANCH_NAME: ${{ steps.resolve.outputs.branch_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${BRANCH_NAME}"
+          git add "src/components/views/projects/${VIEW_NAME}" "src/components/views/projects/registry.ts"
+          git commit -m "feat(projects): add bespoke ${VIEW_NAME} for ${REPO_NAME}"
+          git push --force-with-lease -u origin "${BRANCH_NAME}"
+
+          if [ ! -s .tmp/pr-scorecard.md ]; then
+            cat <<EOF > .tmp/pr-scorecard.md
+          ## Project View Scorecard — \`${VIEW_NAME}\`
+
+          - **Target repo:** \`${GITHUB_OWNER}/${REPO_NAME}\` (\`${FILE_ID}\`)
+          - **Deterministic & Browser Gates:**
+            - [x] \`check-view.mts\`: PASS
+            - [x] \`pnpm verify:ci\`: PASS
+            - [x] \`scripts/smoke-view.mts\`: PASS (desktop 1440x900 & mobile 390x844, EN & PT)
+          - **Screenshots:** Uploaded in workflow artifact \`smoke-screenshots-${REPO_NAME}\`.
+          EOF
+          fi
+
+          gh pr create \
+            --title "feat(projects): add bespoke ${VIEW_NAME} for ${REPO_NAME}" \
+            --body-file .tmp/pr-scorecard.md \
+            --base main \
+            --head "${BRANCH_NAME}"

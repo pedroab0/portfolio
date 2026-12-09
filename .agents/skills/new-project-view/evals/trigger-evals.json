@@ -1,0 +1,85 @@
+{
+  "skill_name": "new-project-view",
+  "cases": [
+    {
+      "prompt": "Build a custom interactive project view for my new GitHub repo pedroab0/env-guard and wire it into registry.ts.",
+      "lang": "en",
+      "should_trigger": true
+    },
+    {
+      "prompt": "My repo rate-shield was picked up via topic:portfolio and currently renders GenericProjectView. Upgrade it to a bespoke lab view.",
+      "lang": "en",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Scaffold a new *ProjectView folder in src/components/views/projects/ for pedroab0/commit-scope-cli with an interactive playground.",
+      "lang": "en",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Add a dedicated interactive showcase tab in the portfolio for projects/optical-glass-css.md following Breu Glass OS.",
+      "lang": "en",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Cria uma view interativa customizada no portfólio para o repositório pedroab0/env-guard e registra no registry.ts.",
+      "lang": "pt",
+      "should_trigger": true
+    },
+    {
+      "prompt": "O projeto projects/tiny-router.md está usando o GenericProjectView. Quero substituir por uma tela personalizada com playground interativo.",
+      "lang": "pt",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Gera uma nova ProjectView em Breu Glass OS para o meu novo projeto open-source com laboratório interativo e paridade EN/PT.",
+      "lang": "pt",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Preciso transformar o projeto novo do GitHub em uma aba interativa no portfólio no mesmo nível do BreuProjectView e CnpjVoProjectView.",
+      "lang": "pt",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Fix the alignment bug in GenericProjectView's ProjectTelemetryStrip on mobile screens.",
+      "lang": "en",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Run pnpm sync:linkedin against my new LinkedIn export ZIP and check if any new roles were detected.",
+      "lang": "en",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Add a new job entry under src/data/career/ for my consulting contract in 2023.",
+      "lang": "en",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Update POST /api/revalidate to also accept a custom 'education' cache tag.",
+      "lang": "en",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Tweak the border opacity token in src/app/styles/tokens.css so glass-panel looks slightly brighter.",
+      "lang": "en",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Corrige um bug de teclado no CommandPalette quando o usuário aperta Enter usando IME.",
+      "lang": "pt",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Adiciona uma nova recomendação do LinkedIn na aba recommendations.md com tradução EN/PT.",
+      "lang": "pt",
+      "should_trigger": false
+    },
+    {
+      "prompt": "Atualiza o cálculo de anos de experiência no OverviewView e no comando neofetch do terminal.",
+      "lang": "pt",
+      "should_trigger": false
+    }
+  ]
+}
