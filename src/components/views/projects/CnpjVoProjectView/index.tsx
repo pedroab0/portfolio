@@ -4,7 +4,12 @@ import { DownloadCounter } from '@/components/ui/DownloadCounter';
 import { ExternalLinkButton } from '@/components/ui/ExternalLinkButton';
 import { ViewHeader } from '@/components/ui/ViewHeader';
 import { FALLBACK_DOWNLOAD_STATS, formatCompactNumber } from '@/lib/downloads';
-import { CnpjArchitectureGrid, CnpjBenchmarksAndCode, CnpjPlayground } from './components';
+import {
+  CnpjArchitectureGrid,
+  CnpjBenchmarksAndCode,
+  CnpjInstallPanel,
+  CnpjPlayground,
+} from './components';
 import type { CnpjVoProjectViewProps } from './types';
 
 export function CnpjVoProjectView({ lang, project }: CnpjVoProjectViewProps) {
@@ -64,6 +69,7 @@ export function CnpjVoProjectView({ lang, project }: CnpjVoProjectViewProps) {
         }
       />
 
+      <CnpjInstallPanel lang={lang} />
       <CnpjPlayground lang={lang} />
       <CnpjArchitectureGrid lang={lang} />
       <CnpjBenchmarksAndCode lang={lang} />
