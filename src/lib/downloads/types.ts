@@ -16,6 +16,7 @@ export interface ProjectDownloadStats {
   breu: PackageDownloadStats;
   swrCatalyst: PackageDownloadStats;
   skills: PackageDownloadStats;
+  cnpjVo: PackageDownloadStats;
 }
 
 /** Inclusive UTC date range formatted as `YYYY-MM-DD` strings for npm API queries. */

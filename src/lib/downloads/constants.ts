@@ -26,6 +26,10 @@ export const DOWNLOAD_SOURCES = {
     npmPackage: '@pedroab0/skills',
     npmStartDate: '2026-10-01',
   },
+  cnpjVo: {
+    npmPackage: 'cnpj-vo',
+    npmStartDate: '2026-12-09',
+  },
 } as const;
 
 const BREU_FALLBACK_BREAKDOWN = [
@@ -47,6 +51,10 @@ export const FALLBACK_DOWNLOAD_STATS: ProjectDownloadStats = {
   },
   skills: {
     total: 2342,
+    source: 'fallback',
+  },
+  cnpjVo: {
+    total: 0,
     source: 'fallback',
   },
 };

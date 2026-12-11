@@ -62,6 +62,12 @@ const FLAGSHIP_DOWNLOAD_RESOLVERS: Readonly<Record<string, DownloadResolver>> = 
       p.npmStartDate ?? DOWNLOAD_SOURCES.skills.npmStartDate,
       FALLBACK_DOWNLOAD_STATS.skills
     ),
+  'cnpj-vo': (p) =>
+    getNpmPackageStats(
+      p.npmPackage ?? DOWNLOAD_SOURCES.cnpjVo.npmPackage,
+      p.npmStartDate ?? DOWNLOAD_SOURCES.cnpjVo.npmStartDate,
+      FALLBACK_DOWNLOAD_STATS.cnpjVo
+    ),
 };
 
 async function resolveProjectDownloads(project: DynamicProject): Promise<PackageDownloadStats | null> {

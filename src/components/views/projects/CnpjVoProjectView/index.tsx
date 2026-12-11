@@ -1,13 +1,15 @@
 'use client';
 
+import { DownloadCounter } from '@/components/ui/DownloadCounter';
 import { ExternalLinkButton } from '@/components/ui/ExternalLinkButton';
 import { ViewHeader } from '@/components/ui/ViewHeader';
-import { formatCompactNumber } from '@/lib/downloads';
+import { FALLBACK_DOWNLOAD_STATS, formatCompactNumber } from '@/lib/downloads';
 import { CnpjArchitectureGrid, CnpjBenchmarksAndCode, CnpjPlayground } from './components';
 import type { CnpjVoProjectViewProps } from './types';
 
 export function CnpjVoProjectView({ lang, project }: CnpjVoProjectViewProps) {
   const { stars, latestRelease, npmVersion, dependencyCount } = project.live;
+  const downloads = project.live.downloads ?? FALLBACK_DOWNLOAD_STATS.cnpjVo;
   const release = latestRelease ?? (npmVersion ? `v${npmVersion}` : null);
   const depsLabel =
     dependencyCount === null || dependencyCount === 0 ? '0 deps' : `${dependencyCount} deps`;
@@ -25,6 +27,7 @@ export function CnpjVoProjectView({ lang, project }: CnpjVoProjectViewProps) {
         }
         rightSlot={
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            <DownloadCounter stats={downloads} lang={lang} accent="orange" registryLabel="npm" />
             <span className="rounded border border-hairline bg-tint-orange px-2.5 py-1 font-medium text-syn-orange">
               DDD Value Object
             </span>
