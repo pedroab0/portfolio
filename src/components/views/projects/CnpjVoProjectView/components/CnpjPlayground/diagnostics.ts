@@ -1,5 +1,8 @@
 import type { LocalizedText } from '@/types/workspace';
-import { CNPJ_LENGTH, REGEX_NUMERIC_CNPJ, type CNPJValueObject } from '@/lib/cnpj';
+import type { CNPJValueObject } from 'cnpj-vo';
+
+const CNPJ_LENGTH = 14;
+const REGEX_NUMERIC_CNPJ = /^\d{14}$/;
 
 const REPEATED_SEQUENCES = new Set(
   Array.from({ length: 10 }, (_, digit) => String(digit).repeat(CNPJ_LENGTH))

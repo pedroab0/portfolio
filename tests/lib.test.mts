@@ -3,7 +3,6 @@ import { describe, it } from 'node:test';
 import { getContrastRatio, getWcagGrade } from '../src/lib/color/contrast.ts';
 import { parseCredlyBadges } from '../src/lib/credly/parser.ts';
 import { formatCompactDownloads, formatCompactNumber } from '../src/lib/downloads/formatters.ts';
-import { REGEX_FORMATTED_CNPJ, REGEX_NON_ALPHANUMERIC } from '../src/lib/cnpj/constants.ts';
 
 describe('color/contrast', () => {
   it('computes WCAG 2.1 contrast ratios and grades accurately', () => {
@@ -21,14 +20,6 @@ describe('color/contrast', () => {
   it('truncates instead of rounding up across WCAG AA boundary', () => {
     assert.equal(getWcagGrade(4.4), 'AA Large');
     assert.equal(getWcagGrade(4.5), 'AA');
-  });
-});
-
-describe('cnpj/constants', () => {
-  it('strips underscores and rejects underscore-formatted masks', () => {
-    assert.equal('11_222_333/0001-81'.replace(REGEX_NON_ALPHANUMERIC, ''), '11222333000181');
-    assert.equal(REGEX_FORMATTED_CNPJ.test('__.___.___/____-__'), false);
-    assert.equal(REGEX_FORMATTED_CNPJ.test('12.ABC.345/01DE-35'), true);
   });
 });
 

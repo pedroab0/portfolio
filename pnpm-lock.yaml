@@ -14,6 +14,9 @@ importers:
       '@vercel/speed-insights':
         specifier: ^2.1.1
         version: 2.1.1(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      cnpj-vo:
+        specifier: ^1.0.1
+        version: 1.0.1
       lucide-react:
         specifier: ^1.88.0
         version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
@@ -655,6 +658,16 @@ packages:
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
 
+  cnpj-vo@1.0.1:
+    resolution: {integrity: sha512-AQocMnmy9qmmD2wfM6sfsOYZmmqtIx6EIcO8MnifjMnk22FBXixqj7mVRdgeda0RAqoLaElCBf6xEqV4NEFJyQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+    peerDependencies:
+      zod: ^3.23.8
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
@@ -1244,6 +1257,8 @@ snapshots:
   caniuse-lite@1.0.30001830: {}
 
   client-only@0.0.1: {}
+
+  cnpj-vo@1.0.1: {}
 
   csstype@3.2.4: {}
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CNPJ } from '@/lib/cnpj';
+import { CNPJ } from 'cnpj-vo';
 import { CnpjInputPanel, CnpjInspectorPanel } from './components';
 import { describeCnpjState } from './diagnostics';
 import type { CnpjPlaygroundProps } from './types';

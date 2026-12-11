@@ -1,4 +1,4 @@
-import { CNPJ } from '@/lib/cnpj';
+import { CNPJ } from 'cnpj-vo';
 import type { CnpjInspectorPanelProps } from './types';
 
 export function CnpjInspectorPanel({ lang, vo }: CnpjInspectorPanelProps) {

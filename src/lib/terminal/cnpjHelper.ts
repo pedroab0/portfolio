@@ -1,14 +1,23 @@
-import { CNPJ, computeCnpjCheckDigits } from '@/lib/cnpj';
+import { CNPJ } from 'cnpj-vo';
 import type { TerminalExecutionResult } from './types';
 
 const ALPHA_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
 const ALPHA_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 
+/** Appends the unique two-digit check pair that makes `base12` a valid CNPJ per `cnpj-vo`. */
+function completeWithCheckDigits(base12: string): string {
+  for (let d = 0; d < 100; d += 1) {
+    const candidate = `${base12}${String(d).padStart(2, '0')}`;
+    if (CNPJ.isValid(candidate)) return CNPJ.create(candidate).getFormatted();
+  }
+  throw new Error(`No valid check digits found for CNPJ base ${base12}`);
+}
+
 /**
- * Generates a valid Brazilian CNPJ formatted and verified via the vendored `cnpj-vo` module.
+ * Generates a valid Brazilian CNPJ using only the public `cnpj-vo` API.
  *
- * Uses Receita Federal's ASCII-48 weighted modulo-11 check-digit algorithm for both
- * classic numeric and 2026 alphanumeric CNPJs.
+ * Draws a random 8-character root plus the `0001` branch and lets `CNPJ.isValid` pick the
+ * check digits, covering classic numeric and 2026 alphanumeric CNPJs.
  */
 export function generateValidCnpj(alphanumeric = false): string {
   if (alphanumeric) {
@@ -16,18 +25,14 @@ export function generateValidCnpj(alphanumeric = false): string {
     for (let i = 1; i < 8; i += 1) {
       base += ALPHA_CHARS[Math.floor(Math.random() * ALPHA_CHARS.length)];
     }
-    const base12 = `${base}0001`;
-    const [d1, d2] = computeCnpjCheckDigits(base12);
-    return CNPJ.create(`${base12}${d1}${d2}`).getFormatted();
+    return completeWithCheckDigits(`${base}0001`);
   }
 
   let base = '';
   for (let i = 0; i < 8; i += 1) {
     base += String(Math.floor(Math.random() * 10));
   }
-  const base12 = `${base}0001`;
-  const [d1, d2] = computeCnpjCheckDigits(base12);
-  return CNPJ.create(`${base12}${d1}${d2}`).getFormatted();
+  return completeWithCheckDigits(`${base}0001`);
 }
 
 /** Executes the terminal `cnpj` subcommand (`--gen`, `--alpha`, or validation). */

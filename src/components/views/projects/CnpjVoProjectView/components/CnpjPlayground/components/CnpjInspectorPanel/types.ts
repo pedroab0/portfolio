@@ -1,5 +1,5 @@
 import type { Lang } from '@/data/workspace';
-import type { CNPJValueObject } from '@/lib/cnpj';
+import type { CNPJValueObject } from 'cnpj-vo';
 
 export interface CnpjInspectorPanelProps {
   lang: Lang;
