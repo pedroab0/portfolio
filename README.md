@@ -8,7 +8,7 @@ Built as a translucent smoked-glass IDE workspace on `#000000` OLED black that d
 
 - **Framework:** Next.js 16.5 (App Router, Turbopack, ISR + `revalidateTag`)
 - **UI & Styling:** React 19, TypeScript 7 (`strict`), Tailwind CSS v4, `lucide-react`
-- **Dogfooded Runtime Packages:** `swr` + `swr-catalyst`, `cnpj-vo` (`src/lib/cnpj/`), Breu palette tokens (`src/app/styles/tokens.css`)
+- **Dogfooded Runtime Packages:** `swr` + `swr-catalyst`, `cnpj-vo` (npm), Breu palette tokens (`src/app/styles/tokens.css`)
 - **Tooling:** `pnpm`, Node 26 native TypeScript test runner (`node --test`), zero-dep CI convention verifier
 
 ## Quick Start

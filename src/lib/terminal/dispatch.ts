@@ -14,7 +14,7 @@ export type CnpjCommandRunner = (args: string[], isEn: boolean) => TerminalExecu
 
 /**
  * Pure terminal command dispatcher accepting an injectable `cnpj` runner so Node 26
- * unit tests can exercise all command branches without loading browser/vendored barrels.
+ * unit tests can exercise all command branches cleanly in isolation.
  */
 export function dispatchTerminalCommand(
   rawInput: string,

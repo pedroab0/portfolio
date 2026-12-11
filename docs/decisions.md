@@ -26,7 +26,7 @@ Captures irreversible or non-obvious trade-offs so future sessions do not uninte
 - **Context:** Interactive project labs should execute Pedro's real published libraries rather than mocked replicas whenever a browser runtime applies.
 - **Decision:**
   - Run `swr-catalyst` + `swr` inside an isolated `<SWRConfig>` cache provider (`src/lib/swrDemo/`) and retain `src/types/swr-catalyst.d.ts` until upstream exposes `"types"` in `exports["."]`.
-  - Vendor `cnpj-vo` via its CLI into `src/lib/cnpj/` **without** `schemas.ts` / `zod` to keep the portfolio zero-extra-dependency.
+  - Install `cnpj-vo` directly from npm (`pnpm add cnpj-vo`) and consume its public API in `CnpjPlayground` and `src/lib/terminal/cnpjHelper.ts`, without installing its optional `zod` peer dependency (keeping `cnpj-vo/zod` as a snippet only). Showcase the `npx cnpj-vo add` copy-source workflow via `CnpjInstallPanel` backed by `src/lib/cnpjInstall/` and unit-tested against the package's shipped CLI manifest.
   - Derive all UI tokens directly from `pedroab0/breu` in `src/app/styles/tokens.css`.
 - **Consequences:** Authentic interactive demos with minimal runtime footprint and strict TypeScript checking.
 
