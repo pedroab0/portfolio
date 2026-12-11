@@ -57,4 +57,4 @@ export interface CnpjSamplePreset {
   tone: 'green' | 'cyan' | 'red';
 }
 
-export type CnpjSnippetTab = 'vo' | 'react' | 'zod';
+export type CnpjSnippetTab = 'vo' | 'react' | 'utils' | 'zod';

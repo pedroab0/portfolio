@@ -38,7 +38,7 @@ export function buildActionPaletteItems(p: BuildActionItemsParams): PaletteItem[
     {
       id: 'action:gen-cnpj', group: 'actions', icon: 'spark',
       title: t('Generate & Copy Valid CNPJ (cnpj-vo)', 'Gerar e Copiar CNPJ Válido (cnpj-vo)'),
-      subtitle: t('Uses vendored cnpj-vo value object', 'Usa o módulo real cnpj-vo'),
+      subtitle: t('Uses the cnpj-vo package from npm', 'Usa o pacote cnpj-vo do npm'),
       keywords: 'cnpj generate valid gerar validar cnpj-vo copy',
       run: () => copy(generateValidCnpj(false), 'Generated CNPJ', 'CNPJ gerado')(),
     },

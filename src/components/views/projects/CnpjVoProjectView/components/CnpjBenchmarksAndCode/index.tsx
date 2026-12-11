@@ -8,6 +8,7 @@ import type { CnpjBenchmarksAndCodeProps } from './types';
 const CODE_TABS: Array<{ id: CnpjSnippetTab; label: string }> = [
   { id: 'vo', label: 'value-object.ts' },
   { id: 'react', label: 'react-mask.tsx' },
+  { id: 'utils', label: 'utils.ts' },
   { id: 'zod', label: 'zod-schema.ts' },
 ];
 

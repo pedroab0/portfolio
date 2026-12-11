@@ -22,8 +22,8 @@ export function CnpjVoProjectView({ lang, project }: CnpjVoProjectViewProps) {
         title={project.title}
         description={
           lang === 'en'
-            ? 'Stop passing company tax IDs around as fragile raw strings. cnpj-vo models Brazilian CNPJs as immutable DDD Value Objects via closure factories, supporting both classic numeric (mod-11) and the new 2026 alphanumeric format, progressive React masking, and Zod transforms.'
-            : 'Pare de trafegar CNPJs como strings cruas e frágeis. cnpj-vo modela o CNPJ brasileiro como Value Object DDD imutável via closure factories, suportando tanto o formato numérico clássico (módulo 11) quanto o novo alfanumérico 2026, máscara progressiva em React e transforms Zod.'
+            ? 'Stop passing company tax IDs around as fragile raw strings. cnpj-vo models Brazilian CNPJs as immutable DDD Value Objects, supporting classic numeric (mod-11) and the new 2026 alphanumeric format. Install it from npm, or copy only the modules you need into your own domain layer with npx.'
+            : 'Pare de trafegar CNPJs como strings cruas e frágeis. cnpj-vo modela o CNPJ brasileiro como Value Object DDD imutável, suportando o formato numérico clássico (módulo 11) e o novo alfanumérico 2026. Instale pelo npm ou copie só os módulos que precisar para a sua camada de domínio com npx.'
         }
         rightSlot={
           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -46,8 +46,8 @@ export function CnpjVoProjectView({ lang, project }: CnpjVoProjectViewProps) {
             <span className="tnum rounded border border-hairline bg-panel px-2.5 py-1 font-mono text-ink-muted">
               {depsLabel}
             </span>
-            <span className="tnum rounded border border-hairline bg-panel px-2.5 py-1 text-ink-muted">
-              {lang === 'en' ? '100% Jest coverage' : '100% cobertura Jest'}
+            <span className="rounded border border-hairline bg-panel px-2.5 py-1 text-ink-muted">
+              {lang === 'en' ? 'zod optional' : 'zod opcional'}
             </span>
           </div>
         }

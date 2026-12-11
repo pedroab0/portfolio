@@ -71,8 +71,15 @@ export function CompanyTaxIdInput() {
     />
   );
 }`,
+  utils: `// Only the string helpers, tree-shakeable (no Value Object, no zod)
+import { format, isFormatted, maskInput, normalize } from 'cnpj-vo/utils';
+
+maskInput('11222333000181');        // '11.222.333/0001-81' (progressive while typing)
+format('12ABC34501DE35');           // '12.ABC.345/01DE-35'
+isFormatted('11.222.333/0001-81');  // true
+normalize('11.222.333/0001-81');    // '11222333000181'`,
   zod: `import { z } from 'zod';
-import { cnpjTransformSchema } from 'cnpj-vo';
+import { cnpjTransformSchema } from 'cnpj-vo/zod'; // optional peer: npm install zod
 
 // Pre-flight string check avoids VO instantiation on invalid input
 const registerCompanySchema = z.object({
@@ -117,8 +124,8 @@ export const CNPJ_DESIGN_PILLARS: Array<{
     tag: '2026',
     title: { en: 'Numeric + Alphanumeric ready', pt: 'Pronto para o CNPJ 2026' },
     body: {
-      en: 'Enforces Receita Federal mod-11 check digits on numeric and 2026 alphanumeric CNPJs (ASCII-48) with 100% Jest line coverage.',
-      pt: 'Aplica módulo 11 da Receita Federal em CNPJs numéricos e alfanuméricos 2026 (ASCII-48) com 100% de cobertura de testes Jest.',
+      en: 'Enforces Receita Federal mod-11 check digits on numeric and 2026 alphanumeric CNPJs (ASCII-48).',
+      pt: 'Aplica módulo 11 da Receita Federal em CNPJs numéricos e alfanuméricos 2026 (ASCII-48).',
     },
   },
 ];
