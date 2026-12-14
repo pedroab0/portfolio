@@ -38,6 +38,6 @@ export const BREU_INSPECTOR_SNIPPETS: Record<BreuInspectorLang, BreuCodeSpan[][]
   Bash: [
     [{ text: '➜ ', token: '*GREEN' }, { text: '~/projects/breu ', token: '*CYAN' }, { text: '[main] ', token: '*PINK' }, { text: 'npx @pedroab0/breu@latest ', token: '*FG' }, { text: '--tools', token: '*ORANGE' }, { text: ' t3code,claude', token: '*YELLOW' }],
     [{ text: '✔ ', token: '*GREEN' }, { text: 'Installed ', token: '*FG' }, { text: '~/.t3/userdata/themes/breu.json', token: '*BLUE' }, { text: ' & ', token: '*PINK' }, { text: '~/.claude/themes/breu.json', token: '*PURPLE' }],
-    [{ text: '✖ ', token: '*RED' }, { text: 'Zero washed-out grays detected (#000000 pure OLED canvas)', token: '*FG' }],
+    [{ text: '✖ ', token: '*RED' }, { text: 'Zero washed-out grays detected (#000000 pure dark canvas)', token: '*FG' }],
   ],
 };

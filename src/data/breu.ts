@@ -196,8 +196,8 @@ export const BREU_TARGET_PRESETS: Record<BreuToolTarget, BreuPresetEntry> = {
       { key: '"diffRemoved"', value: '"#380707"' },
     ],
     note: {
-      en: 'TrueColor OLED surface & diff blends (mixHex/darkTint), shimmers, 8 subagent colors, and ultrathink rainbow. Activate via /theme or "theme": "custom:breu".',
-      pt: 'Superfícies e diffs OLED TrueColor (mixHex/darkTint), shimmers, 8 cores de subagentes e arco-íris ultrathink. Ative via /theme ou "theme": "custom:breu".',
+      en: 'TrueColor dark surface & diff blends (mixHex/darkTint), shimmers, 8 subagent colors, and ultrathink rainbow. Activate via /theme or "theme": "custom:breu".',
+      pt: 'Superfícies e diffs dark TrueColor (mixHex/darkTint), shimmers, 8 cores de subagentes e arco-íris ultrathink. Ative via /theme ou "theme": "custom:breu".',
     },
     isNew: true,
   },

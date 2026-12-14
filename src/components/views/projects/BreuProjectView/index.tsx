@@ -37,8 +37,8 @@ export function BreuProjectView({ lang, project, breuMeta }: BreuProjectViewProp
         title={project.title}
         description={
           isEn
-            ? `Pure #000000 OLED dark theme compiled from one YAML source of truth (${meta.ruleCount} rules) for ${meta.toolCount} developer tools including T3 Code and Claude Code, shipped with a revamped zero-dependency interactive CLI.`
-            : `Tema dark OLED #000000 puro compilado de uma única fonte YAML (${meta.ruleCount} regras) para ${meta.toolCount} ferramentas dev incluindo T3 Code e Claude Code, com nova CLI interativa sem dependências.`
+            ? `Pure #000000 dark theme compiled from one YAML source of truth (${meta.ruleCount} rules) for ${meta.toolCount} developer tools including T3 Code and Claude Code, shipped with a revamped zero-dependency interactive CLI.`
+            : `Tema dark #000000 puro compilado de uma única fonte YAML (${meta.ruleCount} regras) para ${meta.toolCount} ferramentas dev incluindo T3 Code e Claude Code, com nova CLI interativa sem dependências.`
         }
         rightSlot={
           <div className="flex flex-wrap items-center gap-2 text-xs">

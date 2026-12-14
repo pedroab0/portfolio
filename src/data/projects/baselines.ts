@@ -33,8 +33,8 @@ export const FLAGSHIP_PROJECT_BASELINES: readonly DynamicProject[] = [
     language: 'YAML Theme',
     tag: { en: '5 stars', pt: '5 estrelas' },
     summary: {
-      en: 'Pure #000000 OLED theme across 7 dev tools with zero-dependency interactive CLI',
-      pt: 'Tema OLED #000000 puro para 7 ferramentas dev com CLI interativa sem dependências',
+      en: 'Pure #000000 dark theme across 7 dev tools with zero-dependency interactive CLI',
+      pt: 'Tema dark #000000 puro para 7 ferramentas dev com CLI interativa sem dependências',
     },
     accent: 'purple',
     interactiveBadge: { en: 'Token Lab & CLI', pt: 'Lab de Tokens & CLI' },

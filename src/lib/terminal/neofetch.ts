@@ -41,6 +41,6 @@ export function getNeofetchRows(lang: Lang, options: NeofetchOptions = {}): Neof
     { label: 'Location', value: PROFILE.location[lang], tone: 'orange' },
     { label: 'Status', value: PROFILE.availability[lang], tone: 'green' },
     { label: 'Stack', value: PROFILE.stackSummary.join(', '), tone: 'purple' },
-    { label: 'Theme', value: `Breu (#000000 OLED / ${ruleCount} ${isEn ? 'rules' : 'regras'})`, tone: 'yellow' },
+    { label: 'Theme', value: `Breu (#000000 dark / ${ruleCount} ${isEn ? 'rules' : 'regras'})`, tone: 'yellow' },
   ];
 }

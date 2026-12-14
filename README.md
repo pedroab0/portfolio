@@ -2,7 +2,7 @@
 
 Bilingual (**EN / PT**) developer portfolio and interactive project hub for **Pedro de Almeida Barbosa (`pedroab0`)**.
 
-Built as a translucent smoked-glass IDE workspace on `#000000` OLED black that directly dogfoods Pedro's open-source work: **Breu** (`pedroab0/breu`), **swr-catalyst** (`swr-catalyst`), **@pedroab0/skills**, and **cnpj-vo**.
+Built as a translucent smoked-glass IDE workspace on pure `#000000` dark that directly dogfoods Pedro's open-source work: **Breu** (`pedroab0/breu`), **swr-catalyst** (`swr-catalyst`), **@pedroab0/skills**, and **cnpj-vo**.
 
 ## Stack
 

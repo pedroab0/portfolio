@@ -2,7 +2,7 @@
 
 Bilingual (**EN / PT**) developer portfolio and project hub for **Pedro de Almeida Barbosa (`pedroab0`)**, built with Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4 (`pnpm`).
 
-The UI is a translucent smoked-glass IDE workspace on `#000000` OLED black dogfooding Pedro's **Breu** theme (`pedroab0/breu`). Build UI directly in code (skip Google Stitch; `.stitch/` is legacy and gitignored).
+The UI is a translucent smoked-glass IDE workspace on pure `#000000` dark dogfooding Pedro's **Breu** theme (`pedroab0/breu`). Build UI directly in code (skip Google Stitch; `.stitch/` is legacy and gitignored).
 
 ## Context Pointers
 
