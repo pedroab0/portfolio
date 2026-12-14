@@ -1,4 +1,5 @@
 import { CAREER_ENTRIES, PROFILE } from '@/data/workspace';
+import { BREU_FALLBACK_RULE_COUNT } from '@/lib/repoSync';
 import { computeYearsOfExperience } from '@/lib/workspace';
 import type { Lang } from '@/types/workspace';
 
@@ -30,7 +31,7 @@ export function getNeofetchRows(lang: Lang, options: NeofetchOptions = {}): Neof
   const isEn = lang === 'en';
   const years = computeYearsOfExperience(CAREER_ENTRIES);
   const projectCount = options.projectCount ?? 0;
-  const ruleCount = options.breuRuleCount ?? 110;
+  const ruleCount = options.breuRuleCount ?? BREU_FALLBACK_RULE_COUNT;
 
   return [
     { label: 'OS', value: 'Breu Glass OS (Next.js 16.5 / React 19)', tone: 'cyan' },

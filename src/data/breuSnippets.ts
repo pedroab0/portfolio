@@ -30,14 +30,14 @@ export const BREU_INSPECTOR_SNIPPETS: Record<BreuInspectorLang, BreuCodeSpan[][]
   JSON: [
     [{ text: '{', token: '*FG' }],
     [{ text: '  "name"', token: '*CYAN' }, { text: ': ', token: '*FG' }, { text: '"Breu"', token: '*YELLOW' }, { text: ',', token: '*FG' }],
-    [{ text: '  "type"', token: '*CYAN' }, { text: ': ', token: '*FG' }, { text: '"dark"', token: '*YELLOW' }, { text: ',', token: '*FG' }],
-    [{ text: '  "rules"', token: '*CYAN' }, { text: ': ', token: '*FG' }, { text: '110', token: '*PURPLE' }, { text: ',', token: '*FG' }],
-    [{ text: '  "targets"', token: '*CYAN' }, { text: ': [', token: '*FG' }, { text: '"VS Code"', token: '*GREEN' }, { text: ', ', token: '*FG' }, { text: '"Warp"', token: '*ORANGE' }, { text: ', ', token: '*FG' }, { text: '"Zsh"', token: '*PINK' }, { text: ']', token: '*FG' }],
+    [{ text: '  "base"', token: '*CYAN' }, { text: ': ', token: '*FG' }, { text: '"dark"', token: '*YELLOW' }, { text: ',', token: '*FG' }],
+    [{ text: '  "version"', token: '*CYAN' }, { text: ': ', token: '*FG' }, { text: '"1.3.0"', token: '*PURPLE' }, { text: ',', token: '*FG' }],
+    [{ text: '  "targets"', token: '*CYAN' }, { text: ': [', token: '*FG' }, { text: '"VS Code"', token: '*GREEN' }, { text: ', ', token: '*FG' }, { text: '"T3 Code"', token: '*BLUE' }, { text: ', ', token: '*FG' }, { text: '"Claude Code"', token: '*PINK' }, { text: ', ', token: '*FG' }, { text: '"+4"', token: '*ORANGE' }, { text: ']', token: '*FG' }],
     [{ text: '}', token: '*FG' }],
   ],
   Bash: [
-    [{ text: '➜ ', token: '*GREEN' }, { text: '~/projects/breu ', token: '*CYAN' }, { text: '[main] ', token: '*PINK' }, { text: 'npx @pedroab0/breu ', token: '*FG' }, { text: '--target', token: '*ORANGE' }, { text: ' vscode', token: '*YELLOW' }],
-    [{ text: '✔ ', token: '*GREEN' }, { text: 'Compiled ', token: '*FG' }, { text: 'src/breu.yml', token: '*BLUE' }, { text: ' -> ', token: '*PINK' }, { text: '54 UI + 56 syntax rules', token: '*PURPLE' }],
-    [{ text: '✖ ', token: '*RED' }, { text: 'Zero washed-out grays detected (#000000 pure canvas)', token: '*FG' }],
+    [{ text: '➜ ', token: '*GREEN' }, { text: '~/projects/breu ', token: '*CYAN' }, { text: '[main] ', token: '*PINK' }, { text: 'npx @pedroab0/breu@latest ', token: '*FG' }, { text: '--tools', token: '*ORANGE' }, { text: ' t3code,claude', token: '*YELLOW' }],
+    [{ text: '✔ ', token: '*GREEN' }, { text: 'Installed ', token: '*FG' }, { text: '~/.t3/userdata/themes/breu.json', token: '*BLUE' }, { text: ' & ', token: '*PINK' }, { text: '~/.claude/themes/breu.json', token: '*PURPLE' }],
+    [{ text: '✖ ', token: '*RED' }, { text: 'Zero washed-out grays detected (#000000 pure OLED canvas)', token: '*FG' }],
   ],
 };

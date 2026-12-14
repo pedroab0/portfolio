@@ -1,3 +1,5 @@
+export { BreuCliBuilder } from './BreuCliBuilder';
+export type { BreuCliBuilderProps } from './BreuCliBuilder/types';
 export { BreuSwatchGrid } from './BreuSwatchGrid';
 export type { BreuSwatchGridProps } from './BreuSwatchGrid/types';
 export { BreuTargetPresets } from './BreuTargetPresets';

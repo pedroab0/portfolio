@@ -1,4 +1,5 @@
-import { PROFILE } from '@/data/workspace';
+import { BREU_TOOL_TARGETS, PROFILE } from '@/data/workspace';
+import { BREU_NPX_CMD } from '@/lib/breuCli';
 import { copyToClipboard } from '@/lib/clipboard';
 import { generateValidCnpj } from '@/lib/terminal';
 import type { BuildActionItemsParams, PaletteItem } from './types';
@@ -79,9 +80,10 @@ export function buildActionPaletteItems(p: BuildActionItemsParams): PaletteItem[
     },
     {
       id: 'action:npx-breu', group: 'actions', icon: 'copy',
-      title: t('Copy Breu installer: npx @pedroab0/breu', 'Copiar instalador Breu: npx @pedroab0/breu'),
-      subtitle: 'VS Code, Warp, Zsh, Gemini CLI, OpenCode', keywords: 'breu npx cli install theme copy',
-      run: copy('npx @pedroab0/breu'),
+      title: t(`Copy Breu installer: ${BREU_NPX_CMD}`, `Copiar instalador Breu: ${BREU_NPX_CMD}`),
+      subtitle: BREU_TOOL_TARGETS.join(', '),
+      keywords: 'breu npx cli install theme copy t3code claude code opencode',
+      run: copy(BREU_NPX_CMD),
     },
     {
       id: 'action:github', group: 'actions', icon: 'external',

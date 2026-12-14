@@ -62,6 +62,15 @@ export interface DynamicProject {
   live: ProjectLiveMeta;
 }
 
+export type BreuCliToolId =
+  | 'vscode'
+  | 'warp'
+  | 'zsh'
+  | 'gemini'
+  | 'opencode'
+  | 't3code'
+  | 'claude';
+
 export interface LiveBreuMeta {
   ruleCount: number;
   toolCount: number;

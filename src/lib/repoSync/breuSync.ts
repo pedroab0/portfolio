@@ -4,7 +4,7 @@ import type { BreuYamlSummary } from './types.ts';
 
 const BREU_SYNC_TIMEOUT_MS = 8000;
 const BREU_SYNC_REVALIDATE_SECONDS = 86400;
-const BREU_FALLBACK_RULE_COUNT = 110;
+export const BREU_FALLBACK_RULE_COUNT = 279;
 const BREU_RAW_CANDIDATES = [
   'https://raw.githubusercontent.com/pedroab0/breu/main/src/breu.yml',
   'https://raw.githubusercontent.com/pedroab0/breu/main/breu.yml',

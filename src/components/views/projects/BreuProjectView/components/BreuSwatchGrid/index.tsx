@@ -8,6 +8,7 @@ import { useCopiedHex } from './useCopiedHex';
 
 export function BreuSwatchGrid({
   lang,
+  ruleCount,
   activeToken,
   lockedToken,
   onHoverToken,
@@ -31,18 +32,14 @@ export function BreuSwatchGrid({
         </h2>
         <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
           <span className="tnum">WCAG vs {bgHex}</span>
-          <span className="rounded border border-hairline bg-panel px-1.5 py-0.5 text-[11px] text-ink-dim">
-            {lang === 'en' ? '110 rules' : '110 regras'}
+          <span className="tnum rounded border border-hairline bg-panel px-1.5 py-0.5 text-[11px] text-ink-dim">
+            {lang === 'en' ? `${ruleCount} rules` : `${ruleCount} regras`}
           </span>
         </div>
       </div>
 
       <span role="status" aria-live="polite" className="sr-only">
-        {copiedHex
-          ? lang === 'en'
-            ? `Copied ${copiedHex}`
-            : `Copiado ${copiedHex}`
-          : ''}
+        {copiedHex ? (lang === 'en' ? `Copied ${copiedHex}` : `Copiado ${copiedHex}`) : ''}
       </span>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
